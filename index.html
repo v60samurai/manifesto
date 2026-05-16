@@ -1,0 +1,3414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5EFE1">
+<meta name="description" content="How I build, told through galpal. A post-session read by Harshit and the galpal team. The aha moments, the micro-interactions, the brand system, the order. Written in galpal's voice.">
+<title>How I build, told through galpal · a post-session read</title>
+<link rel="icon" type="image/jpeg" href="https://galpal.in/brand/favicon.jpeg">
+<link rel="apple-touch-icon" href="https://galpal.in/brand/favicon.jpeg">
+<link rel="canonical" href="https://v60samurai.github.io/manifesto/">
+
+<!-- Open Graph (WhatsApp, iMessage, Telegram, Slack, LinkedIn, FB) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="galpal">
+<meta property="og:title" content="How I build, told through galpal">
+<meta property="og:description" content="A post-session read by Harshit and the galpal team. Eight principles, the brand system decoded, the aha moments in motion. Written in galpal's voice.">
+<meta property="og:url" content="https://v60samurai.github.io/manifesto/">
+<meta property="og:locale" content="en_IN">
+<meta property="article:author" content="Harshit Badiger">
+<meta property="article:published_time" content="2026-05-16">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How I build, told through galpal">
+<meta name="twitter:description" content="Eight principles, the brand system decoded, the aha moments in motion. A post-session read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ===== Surfaces (light → elevated) ===== */
+  --cream:#F5EFE1;
+  --warm:#F9F3E5;
+  --surface-mid:#F3EDDF;
+  --ivory:#FDFBF4;
+  --white:#FFFFFF;
+
+  /* ===== Anchors ===== */
+  --charcoal:#1F1A1D;
+  --marigold:#F5C94C;
+  --marigold-soft:#FFF0B3;
+
+  /* ===== Ink ===== */
+  --ink:#1F1A1D;
+  --ink-secondary:#6B6257;
+  --ink-disabled:#A09687;
+
+  /* ===== Stitch pastels ===== */
+  --peach:#F7D4C3; --peach-soft:#FDEEE8;
+  --mint:#D6E4C8;  --mint-soft:#EEF5E6;
+  --sky:#D0DAE8;   --sky-soft:#E8EDF5;
+  --butter:#F5E4B8;--butter-soft:#FBF4DC;
+  --lilac:#DDD1E6; --lilac-soft:#F0EBF5;
+
+  /* ===== Status ===== */
+  --terracotta:#F4A89A;
+  --terracotta-deep:#A64A3A;
+  --terracotta-wax:#C86A58;
+  --success:#69B278;
+
+  /* ===== Radii ===== */
+  --r-btn:28px;
+  --r-card:20px;
+  --r-modal:24px;
+  --r-pill:999px;
+
+  /* ===== Shadows ===== */
+  --shadow-paper:0 12px 32px rgba(31,26,29,.06);
+  --shadow-paper-hover:0 16px 48px rgba(31,26,29,.10);
+  --shadow-float:0 24px 64px rgba(31,26,29,.12);
+  --shadow-postcard:0 28px 64px rgba(31,26,29,.22);
+
+  /* ===== Easings ===== */
+  --ease-std:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.26,.64,1);
+  --ease-ink:cubic-bezier(.22,1,.36,1);
+
+  /* ===== Type ===== */
+  --font:'Sora',ui-sans-serif,system-ui,sans-serif;
+  --display:'Sora',ui-sans-serif,system-ui,sans-serif;
+
+  --content:1180px;
+  --reading:660px;
+  --wide:1340px;
+  --gutter:clamp(20px,5vw,40px);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  font-family:var(--font);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  letter-spacing:-0.005em;
+}
+
+/* Universal paper grain */
+body::before{
+  content:""; position:fixed; inset:0; z-index:9999;
+  pointer-events:none; opacity:.018;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+img,svg{display:block;max-width:100%}
+a{color:inherit; text-decoration:none; border-bottom:1.5px solid rgba(31,26,29,.18); transition:border-color .2s var(--ease-std)}
+a:hover{border-bottom-color:var(--charcoal)}
+::selection{background:var(--marigold-soft); color:var(--ink)}
+:focus-visible{outline:2px solid var(--charcoal); outline-offset:3px; border-radius:6px}
+code{font-family:var(--font); font-size:.92em; padding:.05em .35em; background:var(--warm); border-radius:4px; font-weight:500}
+
+.wrap{max-width:var(--content); margin:0 auto; padding:0 var(--gutter)}
+.wrap-wide{max-width:var(--wide); margin:0 auto; padding:0 var(--gutter)}
+.reading{max-width:var(--reading); margin-left:auto; margin-right:auto}
+
+.paper-grain{position:relative}
+.paper-grain::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  opacity:.035; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ===== Eyebrows ===== */
+.eyebrow{
+  font-family:var(--font);
+  font-weight:700; font-style:italic;
+  font-size:13px; letter-spacing:0.005em;
+  color:var(--ink-secondary);
+  display:inline-block;
+}
+.eyebrow::before{content:"·"; margin-right:8px; color:var(--marigold); font-style:normal}
+
+/* Ink highlight under select words */
+.ink-highlight{
+  position:relative; display:inline-block;
+  --ink-tint:var(--butter);
+}
+.ink-highlight::before{
+  content:""; position:absolute; left:-0.08em; right:-0.08em; top:42%; bottom:8%;
+  background:var(--ink-tint);
+  transform:skew(-4deg) rotate(-0.8deg);
+  z-index:-1; border-radius:3px;
+}
+
+/* ===== Wordmark ===== */
+.wordmark{
+  font-family:var(--font);
+  font-weight:700; font-style:italic;
+  letter-spacing:-0.025em;
+  color:var(--charcoal);
+  line-height:1;
+}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:60;
+  background:rgba(245,239,225,.78);
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  border-bottom:1px solid transparent;
+  transition:background .25s var(--ease-std), border-color .25s var(--ease-std);
+}
+.topbar.scrolled{
+  background:rgba(245,239,225,.94);
+  border-bottom-color:rgba(31,26,29,.06);
+}
+.topbar-inner{
+  max-width:var(--wide); margin:0 auto;
+  padding:14px var(--gutter);
+  height:60px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.topbar .wordmark{font-size:22px}
+.topbar .meta{
+  font-size:12px; font-weight:500; color:var(--ink-secondary);
+  letter-spacing:0.005em;
+  display:flex; align-items:center; gap:10px;
+}
+.topbar .meta .dot{width:5px; height:5px; border-radius:50%; background:var(--marigold)}
+
+/* Reading progress: marigold ink line under the topbar */
+.read-progress{
+  position:fixed; top:60px; left:0; right:0;
+  height:2px; z-index:59;
+  background:transparent;
+  pointer-events:none;
+}
+.read-progress i{
+  display:block; height:100%;
+  width:var(--scroll-progress,0%);
+  background:var(--marigold);
+  box-shadow:0 0 8px rgba(245,201,76,.45);
+  transition:width 90ms linear;
+}
+
+/* =========================================================
+   ============== COVER (magazine treatment) ===============
+   ========================================================= */
+.cover{
+  min-height:100vh;
+  padding:124px var(--gutter) 80px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.cover-inner{
+  max-width:var(--wide); width:100%;
+  display:grid; grid-template-columns:1.3fr 1fr;
+  gap:64px;
+  position:relative; z-index:2;
+  align-items:end;
+}
+@media (max-width:900px){.cover-inner{grid-template-columns:1fr; gap:48px}}
+
+.cover .left{display:grid; gap:28px}
+.cover .issue-mark{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:12px; letter-spacing:.06em;
+  color:var(--ink-secondary);
+  text-transform:uppercase;
+}
+.cover .issue-mark .rule{width:32px; height:1px; background:var(--ink-disabled)}
+.cover .issue-mark .marigold-dot{width:7px; height:7px; border-radius:50%; background:var(--marigold)}
+
+.cover h1{
+  font-family:var(--display);
+  font-weight:500; font-style:normal;
+  font-size:clamp(48px,10vw,128px);
+  line-height:.95;
+  letter-spacing:-0.04em;
+  color:var(--charcoal);
+  margin-left:-0.04em;
+}
+.cover h1 .row{
+  display:block;
+  opacity:0; transform:translateY(22px);
+  animation:row-reveal 1s var(--ease-std) both;
+}
+.cover h1 .row:nth-child(1){animation-delay:.1s}
+.cover h1 .row:nth-child(2){animation-delay:.26s}
+.cover h1 .row:nth-child(3){animation-delay:.42s}
+.cover h1 .row:nth-child(4){animation-delay:.58s}
+
+@keyframes row-reveal{
+  0%   {opacity:0; transform:translateY(22px)}
+  100% {opacity:1; transform:translateY(0)}
+}
+
+@keyframes polaroid-in{
+  0%   {opacity:0; transform:translateY(14px) rotate(var(--start-rotate,0deg)) scale(.96)}
+  100% {opacity:1; transform:translateY(0) rotate(var(--end-rotate,0deg)) scale(1)}
+}
+.cover h1 em{
+  font-style:italic; font-weight:700;
+  letter-spacing:-0.045em;
+  position:relative;
+}
+.cover h1 em.galpal{
+  font-family:var(--font);
+  font-weight:700; font-style:italic;
+  font-size:0.85em;
+  letter-spacing:-0.045em;
+  display:inline-block;
+  transform:translateY(-0.04em);
+}
+.cover h1 em.galpal::after{
+  content:"."; color:var(--marigold);
+}
+.cover .deck{
+  font-size:clamp(17px,1.9vw,22px);
+  line-height:1.5; max-width:42ch;
+  color:var(--ink-secondary); font-weight:400;
+}
+.cover .deck strong{color:var(--ink); font-weight:600}
+
+.cover .byline{
+  display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+  font-size:13.5px; color:var(--ink-secondary); font-weight:500;
+  padding-top:18px; border-top:1px solid rgba(31,26,29,.12);
+  max-width:520px;
+}
+.cover .byline .dot{width:4px; height:4px; border-radius:50%; background:var(--marigold)}
+.cover .byline strong{color:var(--ink); font-weight:600}
+
+/* polaroid stack on the right side of the cover */
+.polaroid-stack{
+  position:relative; width:100%;
+  height:520px;
+  display:none;
+}
+@media (min-width:900px){.polaroid-stack{display:block}}
+.polaroid{
+  position:absolute;
+  background:var(--white);
+  padding:14px 14px 38px;
+  box-shadow:var(--shadow-paper);
+  width:220px;
+  transition:transform .35s var(--ease-std), box-shadow .35s var(--ease-std);
+}
+.polaroid:hover{transform:translateY(-6px) rotate(0deg) !important; box-shadow:var(--shadow-paper-hover); z-index:10}
+.polaroid .photo{
+  aspect-ratio:1/1.05;
+  border-radius:2px;
+  position:relative; overflow:hidden;
+}
+.polaroid .caption{
+  position:absolute; left:0; right:0; bottom:8px;
+  text-align:center; font-size:11px; font-weight:600;
+  color:var(--ink-secondary); letter-spacing:0.01em;
+  font-family:var(--font); font-style:italic;
+}
+.polaroid .washi{
+  position:absolute; top:-9px;
+  width:60%; height:20px;
+  opacity:.95;
+  left:50%; transform:translateX(-50%) rotate(-3deg);
+}
+
+/* photo fills */
+.p-day0 .photo{background:linear-gradient(135deg, var(--peach-soft), var(--butter-soft) 60%, var(--lilac-soft))}
+.p-day0 .photo::after{
+  content:"day 0"; position:absolute; inset:auto 0 12px 0;
+  text-align:center; font-family:var(--display); font-style:italic;
+  font-weight:500; font-size:48px;
+  letter-spacing:-0.03em; color:rgba(31,26,29,.5);
+}
+
+.p-mvp .photo{background:linear-gradient(180deg, var(--mint-soft), var(--mint) 100%); display:grid; place-items:center}
+.p-mvp .photo::after{
+  content:"MVP"; font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:52px; letter-spacing:-0.04em; color:var(--charcoal); opacity:.78;
+}
+
+.p-brand .photo{background:linear-gradient(135deg, var(--lilac-soft), var(--peach-soft)); display:grid; place-items:center}
+.p-brand .photo::after{
+  content:"brand book"; font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:22px; letter-spacing:-0.02em; color:var(--charcoal); opacity:.78;
+}
+
+.polaroid.p-day0  {
+  top:0;   left:8%;  transform:rotate(-7deg); z-index:1;
+  --end-rotate:-7deg; --start-rotate:-3deg;
+  animation:polaroid-in .85s var(--ease-spring) .4s both;
+}
+.polaroid.p-mvp   {
+  top:18%; right:0;  transform:rotate(5.5deg); z-index:2;
+  --end-rotate:5.5deg; --start-rotate:2deg;
+  animation:polaroid-in .85s var(--ease-spring) .58s both;
+}
+.polaroid.p-brand {
+  bottom:6%;left:24%;transform:rotate(-2deg);  z-index:3;
+  --end-rotate:-2deg; --start-rotate:1deg;
+  animation:polaroid-in .85s var(--ease-spring) .76s both;
+}
+
+/* washi tape variants */
+.washi-peach  {background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px)}
+.washi-butter {background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px)}
+.washi-mint   {background:repeating-linear-gradient(90deg, var(--mint) 0 8px, rgba(214,228,200,.7) 8px 14px)}
+.washi-lilac  {background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px)}
+.washi-sky    {background:repeating-linear-gradient(90deg, var(--sky) 0 8px, rgba(208,218,232,.7) 8px 14px)}
+.washi-marigold{background:repeating-linear-gradient(90deg, var(--marigold-soft) 0 8px, rgba(255,240,179,.7) 8px 14px)}
+
+/* decorative cover bits */
+.cover-star{
+  position:absolute;
+  font-style:italic; font-weight:700;
+  color:var(--marigold);
+  opacity:.85;
+  pointer-events:none;
+  font-family:var(--display);
+}
+
+/* =========================================================
+   ============== SECTION shells ===========================
+   ========================================================= */
+section{padding:96px 0; position:relative}
+.section-eyebrow{margin-bottom:18px}
+
+h2{
+  font-family:var(--display);
+  font-weight:700; font-style:italic;
+  font-size:clamp(34px,5.6vw,60px);
+  line-height:1.05; letter-spacing:-0.03em;
+  color:var(--charcoal);
+  max-width:18ch;
+  margin-bottom:24px;
+}
+h2 em{font-style:normal; font-weight:500}
+
+h3{
+  font-weight:700; font-size:22px;
+  line-height:1.25; letter-spacing:-0.01em;
+  color:var(--charcoal);
+}
+
+p.lead{
+  font-size:clamp(17px,1.7vw,20px);
+  line-height:1.7; color:var(--ink);
+  margin-bottom:18px; max-width:62ch;
+}
+p.body{
+  font-size:16px; line-height:1.72;
+  color:var(--ink-secondary);
+  margin-bottom:14px; max-width:64ch;
+}
+p.body strong{color:var(--ink); font-weight:600}
+
+/* Pull quote */
+.pull{
+  margin:64px auto;
+  max-width:920px;
+  padding:0 var(--gutter);
+  text-align:center;
+  position:relative;
+}
+.pull blockquote{
+  font-family:var(--display);
+  font-style:italic; font-weight:700;
+  font-size:clamp(26px,4vw,48px);
+  line-height:1.1; letter-spacing:-0.025em;
+  color:var(--charcoal);
+}
+.pull blockquote em{
+  font-weight:700;
+  position:relative;
+  background:var(--butter); padding:0 .1em;
+  transform:skew(-3deg) rotate(-0.5deg);
+  display:inline-block;
+}
+.pull cite{
+  display:block; margin-top:18px;
+  font-style:italic; font-weight:700; font-size:13px;
+  color:var(--ink-secondary); font-family:var(--font);
+}
+.pull cite::before{content:"— "; opacity:.4}
+
+/* Voice meta-note (envelope) */
+.voice-note{
+  position:relative;
+  background:var(--ivory);
+  padding:32px 36px 36px;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  margin:0 auto;
+  max-width:var(--reading);
+  transform:rotate(-0.4deg);
+}
+.voice-note::before{
+  content:""; position:absolute;
+  top:-10px; left:34px;
+  width:88px; height:22px;
+  background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px);
+  transform:rotate(-3deg);
+}
+.voice-note .eyebrow{margin-bottom:12px}
+.voice-note p{font-size:17px; line-height:1.7; color:var(--ink); font-weight:400}
+.voice-note p + p{margin-top:14px}
+.voice-note p em{font-weight:700; font-style:italic}
+
+/* =========================================================
+   ============== SHAPE STATS ==============================
+   ========================================================= */
+.shape-strip{
+  display:grid; gap:18px;
+  grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+  margin-top:36px;
+}
+.stat{
+  background:var(--ivory);
+  padding:24px 22px 26px;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  position:relative;
+}
+.stat:nth-child(1){transform:rotate(-1deg)}
+.stat:nth-child(2){transform:rotate(0.6deg)}
+.stat:nth-child(3){transform:rotate(-0.5deg)}
+.stat:nth-child(4){transform:rotate(0.8deg)}
+.stat .num{
+  font-family:var(--display);
+  font-weight:700; font-style:italic;
+  font-size:58px; line-height:.95;
+  letter-spacing:-0.035em;
+  color:var(--charcoal);
+  margin-bottom:8px;
+}
+.stat .num small{
+  font-family:var(--font);
+  font-size:14px; font-weight:600; font-style:italic;
+  color:var(--ink-secondary); margin-left:8px;
+}
+.stat .label{
+  font-size:13px; color:var(--ink-secondary);
+  font-weight:500; line-height:1.5;
+}
+
+/* =========================================================
+   ============== BUILD ORDER ==============================
+   ========================================================= */
+.order-card{
+  background:var(--ivory);
+  padding:48px clamp(28px,5vw,56px) 56px;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  max-width:820px; margin:0 auto;
+}
+.order-card::before{
+  content:""; position:absolute;
+  top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg);
+  width:140px; height:22px;
+  background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px);
+}
+.step{
+  display:grid; grid-template-columns:auto 1fr; gap:24px;
+  padding:22px 0;
+  border-top:1px dashed rgba(31,26,29,.12);
+}
+.step:first-of-type{border-top:none; padding-top:8px}
+.step .label{
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:14px; color:var(--charcoal);
+  letter-spacing:0.005em;
+  min-width:150px; padding-top:2px;
+}
+.step .label .sub{
+  display:block; font-style:normal; font-weight:500;
+  color:var(--ink-secondary); font-size:12px;
+  margin-top:3px;
+}
+.step h4{
+  font-family:var(--display);
+  font-weight:500; font-style:italic;
+  font-size:24px; line-height:1.15;
+  letter-spacing:-0.02em; color:var(--charcoal);
+  margin-bottom:8px;
+}
+.step p{
+  font-size:15.5px; line-height:1.7;
+  color:var(--ink-secondary);
+}
+.step p em{font-style:italic; font-weight:600; color:var(--ink); background:var(--butter-soft); padding:0 .15em}
+.step p strong{font-weight:600; color:var(--ink)}
+
+.session-callout{
+  margin-top:36px;
+  padding:26px 28px 28px;
+  background:var(--butter-soft);
+  border-radius:14px;
+  position:relative;
+}
+.session-callout .eyebrow{margin-bottom:8px}
+.session-callout p{font-size:16px; line-height:1.7; color:var(--ink); margin-bottom:10px}
+.session-callout ol{margin:14px 0 4px; padding-left:22px; display:grid; gap:8px}
+.session-callout ol li{font-size:15.5px; line-height:1.55; color:var(--ink)}
+.session-callout ol li::marker{font-weight:700; font-style:italic; color:var(--charcoal); font-family:var(--display)}
+
+/* =========================================================
+   ============== STITCH + MCP =============================
+   ========================================================= */
+.stitch-spread{
+  background:var(--surface-mid);
+  position:relative;
+}
+.stitch-spread h2{max-width:24ch}
+.stitch-grid{
+  display:grid; grid-template-columns:1fr 1.05fr;
+  gap:64px; align-items:center;
+}
+@media (max-width:900px){.stitch-grid{grid-template-columns:1fr; gap:48px}}
+
+.stitch-body p.body{max-width:46ch}
+
+/* ===== Loop visual ===== */
+.stitch-loop{
+  position:relative;
+  width:100%;
+  max-width:560px;
+  margin:0 auto;
+  aspect-ratio:1.08/1;
+}
+.loop-grid{
+  position:absolute; inset:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(60px,90px) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) minmax(48px,72px) minmax(0,1fr);
+  z-index:2;
+}
+.loop-node{
+  background:var(--ivory);
+  padding:18px 20px 20px;
+  border-radius:14px;
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  display:flex; flex-direction:column; gap:6px;
+  min-width:0;
+  align-self:stretch;
+  max-width:240px;
+}
+.loop-node.n1{grid-column:1; grid-row:1; transform:rotate(-1.5deg); justify-self:start; align-self:start}
+.loop-node.n2{grid-column:3; grid-row:1; transform:rotate(1.4deg);  justify-self:end;   align-self:start}
+.loop-node.n3{grid-column:1; grid-row:3; transform:rotate(-1deg);   justify-self:start; align-self:end}
+.loop-node.n4{grid-column:3; grid-row:3; transform:rotate(1.6deg);  justify-self:end;   align-self:end}
+
+.loop-node .washi{
+  position:absolute; top:-9px; left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  width:60%; height:18px;
+}
+.loop-node.n1 .washi{background:repeating-linear-gradient(90deg, var(--mint) 0 8px, rgba(214,228,200,.7) 8px 14px)}
+.loop-node.n2 .washi{background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px)}
+.loop-node.n3 .washi{background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px)}
+.loop-node.n4 .washi{background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px)}
+
+.loop-node .step{
+  display:block;
+  font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary);
+  display:inline-flex; align-items:center; gap:6px;
+  width:fit-content;
+}
+.loop-node .step::before{
+  content:""; width:5px; height:5px; border-radius:50%;
+  background:var(--marigold);
+}
+.loop-node h4{
+  display:block;
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:19px; line-height:1.15;
+  letter-spacing:-0.02em; color:var(--charcoal);
+  margin:2px 0 0;
+}
+.loop-node h4 code{
+  font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:.92em; background:transparent; padding:0;
+  color:var(--charcoal); letter-spacing:-0.015em;
+}
+.loop-node p{
+  display:block;
+  font-family:var(--font); font-style:normal; font-weight:500;
+  font-size:12.5px; line-height:1.5;
+  color:var(--ink-secondary);
+  margin:2px 0 0;
+}
+
+.loop-arrows{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.loop-arrows path{
+  fill:none;
+  stroke:rgba(31,26,29,.28);
+  stroke-width:1.4;
+  stroke-dasharray:5,5;
+  stroke-linecap:round;
+}
+
+.loop-center{
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%) rotate(-6deg);
+  z-index:3;
+  width:78px; height:78px;
+  border-radius:50%;
+  background:var(--marigold-soft);
+  box-shadow:0 6px 18px rgba(31,26,29,.06);
+  display:grid; place-items:center;
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:14px; letter-spacing:-0.01em;
+  color:var(--charcoal);
+  text-align:center; line-height:1.05;
+  border:1.5px dashed rgba(31,26,29,.18);
+}
+.loop-center::before{
+  content:""; position:absolute; top:-7px; left:-7px;
+  width:14px; height:14px; border-radius:50%;
+  background:var(--marigold);
+  opacity:.7;
+}
+
+@media (max-width:640px){
+  .stitch-loop{aspect-ratio:auto; max-width:none}
+  .loop-grid{
+    position:static;
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto auto;
+    gap:18px;
+  }
+  .loop-node{
+    grid-column:1 !important;
+    transform:rotate(0deg) !important;
+    justify-self:stretch !important;
+    align-self:stretch !important;
+    max-width:none;
+  }
+  .loop-node.n1{grid-row:1}
+  .loop-node.n2{grid-row:2}
+  .loop-node.n4{grid-row:3; order:3}
+  .loop-node.n3{grid-row:4; order:4}
+  .loop-arrows, .loop-center{display:none}
+}
+
+/* =========================================================
+   ============== BRAND SYSTEM SPREAD ======================
+   ========================================================= */
+.brand-spread{
+  background:var(--warm); position:relative;
+}
+.brand-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:24px;
+  margin-top:36px;
+}
+.brand-card{
+  background:var(--ivory);
+  padding:24px 26px 28px;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  grid-column:span 12;
+}
+@media (min-width:780px){
+  .brand-card.half{grid-column:span 6}
+  .brand-card.third{grid-column:span 4}
+  .brand-card.two-thirds{grid-column:span 8}
+}
+.brand-card .cap{
+  font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary);
+  margin-bottom:14px;
+  display:flex; align-items:center; gap:8px;
+}
+.brand-card .cap::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--marigold)}
+.brand-card h3{
+  font-family:var(--display); font-weight:500; font-style:italic;
+  font-size:24px; letter-spacing:-0.02em; line-height:1.1;
+  margin-bottom:16px;
+}
+.brand-card p.note{font-size:13.5px; color:var(--ink-secondary); line-height:1.6; margin-top:12px}
+
+/* Surface stack */
+.surface-stack{display:grid; gap:6px}
+.surface-row{
+  display:grid; grid-template-columns:80px 1fr auto; align-items:center; gap:14px;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:13px;
+}
+.surface-row .swatch{
+  height:34px; border-radius:8px;
+  border:1px solid rgba(31,26,29,.06);
+}
+.surface-row .name{font-weight:600; color:var(--ink); font-size:14px}
+.surface-row .name small{display:block; font-weight:500; color:var(--ink-secondary); font-size:11.5px; margin-top:2px}
+.surface-row .hex{font-size:11.5px; color:var(--ink-secondary); font-weight:500; font-feature-settings:"tnum"}
+
+/* Marigold cap viz */
+.cap-bar{
+  height:14px; border-radius:999px; background:var(--surface-mid);
+  position:relative; overflow:hidden;
+  margin-top:6px;
+}
+.cap-bar .filled{
+  position:absolute; left:0; top:0; bottom:0;
+  width:5%; background:var(--marigold);
+  border-radius:999px;
+}
+.cap-legend{
+  display:flex; justify-content:space-between;
+  margin-top:6px; font-size:11px; color:var(--ink-disabled); font-weight:600;
+  letter-spacing:.04em; text-transform:uppercase;
+}
+.cap-headline{
+  display:flex; align-items:flex-start; gap:16px; justify-content:space-between;
+  margin:18px 0 14px;
+}
+.cap-headline .num{
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:84px; line-height:.82; letter-spacing:-0.04em;
+  color:var(--charcoal);
+  display:flex; align-items:flex-start;
+}
+.cap-headline .num sup{
+  font-size:32px; color:var(--marigold);
+  margin-left:2px; line-height:1; font-weight:700;
+  vertical-align:top;
+}
+.cap-headline .tag{
+  text-align:right;
+  font-size:11px; font-weight:700; font-style:italic;
+  letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary);
+  max-width:12ch; line-height:1.5;
+  padding-top:8px;
+}
+.cap-where{
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;
+}
+.cap-where .chip{
+  font-size:11.5px; font-weight:600;
+  padding:5px 10px; border-radius:999px;
+  background:var(--marigold-soft);
+  color:var(--charcoal);
+  display:inline-flex; align-items:center; gap:6px;
+  font-style:italic;
+}
+.cap-where .chip::before{
+  content:""; width:5px; height:5px; border-radius:50%; background:var(--marigold);
+}
+
+/* Veto chips */
+.veto-list .veto-group{margin-top:14px}
+.veto-list .veto-group:first-of-type{margin-top:4px}
+.veto-list .group-label{
+  display:block;
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary); margin-bottom:8px;
+  display:flex; align-items:center; gap:10px;
+}
+.veto-list .group-label::after{content:""; flex:1; height:1px; background:rgba(31,26,29,.08)}
+.veto-list .chips{display:flex; flex-wrap:wrap; gap:6px}
+.veto-list .chips .chip{
+  font-size:12px; font-weight:600;
+  padding:5px 10px; border-radius:999px;
+  font-style:italic;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.veto-list .chips .chip.no{
+  background:var(--peach-soft);
+  color:var(--terracotta-deep);
+  text-decoration:line-through;
+  text-decoration-color:rgba(166,74,58,.45);
+  text-decoration-thickness:1.5px;
+}
+.veto-list .chips .chip.yes{
+  background:var(--mint-soft);
+  color:var(--charcoal);
+}
+.veto-list .chips .chip.yes::before{
+  content:"✓"; color:var(--terracotta-deep); font-weight:700; font-style:normal;
+  font-size:11px; line-height:1;
+}
+
+/* Pastel grid */
+.pastels{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+.pastel{
+  text-align:center;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--ivory);
+  border:1px solid rgba(31,26,29,.04);
+  font-size:11px;
+}
+.pastel .top{height:38px}
+.pastel .bottom{height:18px}
+.pastel .name{
+  padding:6px 4px;
+  font-weight:600; font-size:11px;
+  color:var(--ink); text-transform:lowercase;
+}
+
+/* Radius examples */
+.radii{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:4px}
+.radius-cell{
+  aspect-ratio:1; background:var(--cream);
+  border:1.5px solid var(--ink-disabled);
+  display:grid; place-items:center;
+  font-size:11px; font-weight:600;
+  color:var(--ink-secondary); font-feature-settings:"tnum";
+}
+.radius-cell.btn  {border-radius:28px}
+.radius-cell.card {border-radius:20px}
+.radius-cell.modal{border-radius:24px}
+.radius-cell.pill {border-radius:999px}
+
+/* Type ladder */
+.type-ladder{display:grid; gap:6px}
+.type-row{
+  display:grid; grid-template-columns:90px 1fr;
+  gap:14px; align-items:baseline;
+  padding:8px 0;
+  border-top:1px dashed rgba(31,26,29,.08);
+}
+.type-row:first-child{border-top:none}
+.type-row .key{
+  font-size:11px; font-weight:600; color:var(--ink-secondary);
+  font-feature-settings:"tnum"; letter-spacing:.04em; text-transform:uppercase;
+}
+.type-row .sample{color:var(--charcoal); letter-spacing:-0.01em}
+.t-400{font-weight:400; font-size:16px}
+.t-500{font-weight:500; font-size:18px}
+.t-600{font-weight:600; font-size:20px; letter-spacing:0.005em}
+.t-700i{font-weight:700; font-style:italic; font-size:26px; letter-spacing:-0.025em}
+
+/* Texture inventory */
+.tex-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.tex{
+  aspect-ratio:1.2/1;
+  border-radius:14px;
+  position:relative; overflow:hidden;
+  background:var(--ivory);
+  box-shadow:0 4px 14px rgba(31,26,29,.04);
+}
+.tex .tag{
+  position:absolute; left:10px; bottom:8px;
+  font-size:11px; font-weight:600; color:var(--charcoal);
+  background:rgba(253,251,244,.85); padding:3px 8px; border-radius:999px;
+  font-style:italic;
+}
+.tex-grain::after{
+  content:""; position:absolute; inset:0; opacity:.13; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.tex-washi{background:var(--ivory)}
+.tex-washi::before{
+  content:""; position:absolute;
+  top:30%; left:-8%; right:-8%; height:22px;
+  background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px);
+  transform:rotate(-6deg);
+}
+.tex-washi::after{
+  content:""; position:absolute;
+  top:60%; left:-8%; right:-8%; height:22px;
+  background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px);
+  transform:rotate(4deg);
+}
+.tex-edge{background:var(--cream); position:relative}
+.tex-edge::before{
+  content:""; position:absolute; left:0; right:0; top:50%; height:18px;
+  background-color:var(--ivory);
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 32' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q60,18 120,10 T240,12 T360,8 T480,14 T600,10 T720,16 T840,9 T960,13 T1080,8 T1200,12 L1200,32 L0,32 Z'/%3E%3C/svg%3E");
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 32' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q60,18 120,10 T240,12 T360,8 T480,14 T600,10 T720,16 T840,9 T960,13 T1080,8 T1200,12 L1200,32 L0,32 Z'/%3E%3C/svg%3E");
+  mask-size:100% 100%; -webkit-mask-size:100% 100%;
+}
+.tex-edge::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; top:50%;
+  background:var(--ivory);
+}
+.tex-highlight{background:var(--ivory); display:grid; place-items:center}
+.tex-highlight span{
+  font-family:var(--display); font-style:italic;
+  font-size:30px; font-weight:500;
+  position:relative; color:var(--charcoal);
+}
+.tex-highlight span::before{
+  content:""; position:absolute; left:-0.1em; right:-0.1em; top:46%; bottom:8%;
+  background:var(--butter);
+  transform:skew(-4deg) rotate(-0.8deg);
+  z-index:-1; border-radius:3px;
+}
+.tex-stitch{background:var(--ivory); display:grid; place-items:center}
+.tex-stitch::before{
+  content:""; position:absolute; inset:14px;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 20% 30%, var(--peach-soft) 0 22%, transparent 22%),
+    radial-gradient(circle at 70% 60%, var(--mint-soft) 0 30%, transparent 30%),
+    radial-gradient(circle at 40% 80%, var(--lilac-soft) 0 24%, transparent 24%);
+}
+.tex-paper{background:var(--ivory); display:grid; place-items:center; position:relative}
+.tex-paper::before{
+  content:""; position:absolute; inset:14px; border-radius:8px;
+  background:var(--white);
+  box-shadow:var(--shadow-paper);
+  transform:rotate(-3deg);
+}
+.tex-paper::after{
+  content:""; position:absolute; left:14px; right:auto; top:8px; width:40%; height:18px;
+  background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px);
+  transform:rotate(-6deg) translateX(20px);
+}
+
+/* =========================================================
+   ============== PRINCIPLES (visual spreads) ==============
+   ========================================================= */
+.principles-section{
+  background:var(--cream); position:relative;
+}
+.principle-row{
+  display:grid; gap:48px;
+  grid-template-columns:1fr 1fr;
+  padding:80px 0;
+  border-top:1px solid rgba(31,26,29,.08);
+  align-items:start;
+}
+.principle-row:first-of-type{border-top:none}
+@media (max-width:880px){.principle-row{grid-template-columns:1fr; gap:36px; padding:56px 0}}
+
+.principle-row .text{display:grid; gap:18px}
+.p-num{
+  font-family:var(--display);
+  font-style:italic; font-weight:700;
+  font-size:clamp(72px,10vw,120px);
+  line-height:.85; letter-spacing:-0.04em;
+  color:rgba(31,26,29,.12);
+  margin-bottom:-12px;
+}
+.p-title{
+  font-family:var(--display);
+  font-style:italic; font-weight:700;
+  font-size:clamp(26px,3.4vw,38px);
+  line-height:1.1; letter-spacing:-0.025em;
+  color:var(--charcoal); max-width:20ch;
+}
+.principle-row p.body{font-size:16.5px; max-width:60ch; color:var(--ink); line-height:1.72}
+.principle-row p.body em{font-style:italic; font-weight:600}
+.principle-row .receipt{
+  margin-top:8px;
+  padding:18px 22px;
+  background:var(--warm);
+  border-radius:14px;
+  font-size:14.5px;
+  line-height:1.7;
+  color:var(--ink-secondary);
+  border-left:2px solid var(--ink-disabled);
+}
+.principle-row .receipt .rh{
+  display:block; font-weight:700; font-style:italic;
+  font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--charcoal); margin-bottom:6px;
+}
+.principle-row .receipt strong{font-weight:600; color:var(--ink)}
+
+/* visual side of each principle row */
+.principle-row .visual{position:relative; min-height:260px}
+
+/* Visual: PRD evidence panel */
+.evidence{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:30px;
+  position:relative;
+  transform:rotate(-1deg);
+}
+.evidence::before{
+  content:""; position:absolute;
+  top:-9px; left:38px; width:80px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--mint) 0 8px, rgba(214,228,200,.7) 8px 14px);
+  transform:rotate(-4deg);
+}
+.evidence h4{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:18px; color:var(--charcoal); letter-spacing:-0.015em;
+  margin-bottom:14px;
+}
+.evidence dl{display:grid; gap:8px; font-size:13.5px}
+.evidence .row{display:grid; grid-template-columns:1fr auto; gap:14px; padding:8px 0; border-top:1px dashed rgba(31,26,29,.1)}
+.evidence .row:first-of-type{border-top:none; padding-top:0}
+.evidence .row dt{color:var(--ink-secondary); font-weight:500}
+.evidence .row dd{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:22px; color:var(--charcoal); letter-spacing:-0.02em;
+}
+.evidence .row dd small{font-family:var(--font); font-style:italic; font-size:11px; color:var(--ink-secondary); margin-left:4px; font-weight:600}
+
+/* Visual: veto list */
+.veto-list{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:30px;
+  position:relative;
+  transform:rotate(0.6deg);
+}
+.veto-list::before{
+  content:""; position:absolute; top:-9px; right:32px;
+  width:74px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px);
+  transform:rotate(5deg);
+}
+.veto-list h4{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:16px; color:var(--ink-secondary); letter-spacing:-0.005em;
+  text-transform:none; margin-bottom:14px;
+}
+.veto-list ul{list-style:none; display:grid; gap:8px}
+.veto-list ul li{
+  font-size:15px; line-height:1.5; color:var(--ink);
+  position:relative; padding-left:28px;
+  font-weight:500;
+}
+.veto-list ul li::before{
+  content:""; position:absolute; left:0; top:50%;
+  width:18px; height:1.5px; background:var(--terracotta-deep);
+  transform:rotate(-12deg) translateY(-50%);
+}
+.veto-list ul li.keep::before{background:var(--success); transform:translateY(-50%)}
+.veto-list ul li.keep{color:var(--charcoal); font-weight:600}
+.veto-list .head{
+  font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary); font-weight:700; font-style:italic;
+  display:flex; align-items:center; gap:10px;
+  margin-top:14px; margin-bottom:6px;
+}
+.veto-list .head::after{content:""; flex:1; height:1px; background:rgba(31,26,29,.1)}
+
+/* Visual: weight ladder */
+.ladder{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:30px;
+  position:relative;
+  transform:rotate(-0.8deg);
+}
+.ladder::before{
+  content:""; position:absolute; top:-9px; left:38px; width:84px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px);
+  transform:rotate(-4deg);
+}
+.ladder .row{
+  display:grid; grid-template-columns:1fr auto; align-items:baseline;
+  padding:14px 0; border-top:1px dashed rgba(31,26,29,.08);
+}
+.ladder .row:first-of-type{border-top:none; padding-top:4px}
+.ladder .sample{color:var(--charcoal); letter-spacing:-0.015em; line-height:1}
+.ladder .info{
+  font-family:var(--font); font-size:11px; font-weight:600; color:var(--ink-secondary);
+  text-align:right; letter-spacing:.04em; text-transform:uppercase;
+}
+
+/* Visual: marigold map (where it appears) */
+.marigold-map{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:30px;
+  position:relative;
+  transform:rotate(0.5deg);
+}
+.marigold-map::before{
+  content:""; position:absolute; top:-9px; right:32px; width:74px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px);
+  transform:rotate(4deg);
+}
+.marigold-map h4{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:18px; color:var(--charcoal); margin-bottom:6px;
+}
+.marigold-map .pct{
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:74px; line-height:1; letter-spacing:-0.035em;
+  color:var(--charcoal); margin:14px 0 6px;
+}
+.marigold-map .pct sup{font-size:24px; color:var(--marigold); vertical-align:top; margin-left:-4px}
+.marigold-map .cap-bar{margin:14px 0 18px}
+
+/* Visual: voice diff */
+.voice-diff{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:30px;
+  position:relative;
+  transform:rotate(-0.5deg);
+}
+.voice-diff::before{
+  content:""; position:absolute; top:-9px; left:38px; width:74px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--sky) 0 8px, rgba(208,218,232,.7) 8px 14px);
+  transform:rotate(-4deg);
+}
+.voice-diff .pair{display:grid; gap:10px; padding:14px 0; border-top:1px dashed rgba(31,26,29,.08)}
+.voice-diff .pair:first-child{border-top:none; padding-top:4px}
+.voice-diff .them, .voice-diff .us{
+  font-size:14px; line-height:1.5; padding:8px 14px; border-radius:10px;
+  display:flex; align-items:center; gap:10px;
+}
+.voice-diff .them{background:var(--surface-mid); color:var(--ink-secondary); text-decoration:line-through; text-decoration-color:rgba(31,26,29,.3)}
+.voice-diff .them::before{content:"them"; font-size:10px; font-weight:700; font-style:italic; color:var(--terracotta-deep); padding:2px 6px; background:var(--peach-soft); border-radius:4px; text-decoration:none; letter-spacing:.05em}
+.voice-diff .us{background:var(--mint-soft); color:var(--charcoal); font-weight:500}
+.voice-diff .us::before{content:"us"; font-size:10px; font-weight:700; font-style:italic; color:var(--charcoal); padding:2px 6px; background:var(--mint); border-radius:4px; letter-spacing:.05em}
+
+/* Visual: same-file diagram */
+.same-file{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:36px 30px;
+  position:relative;
+  transform:rotate(0.7deg);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.same-file .file{
+  background:var(--cream); border:1.5px dashed var(--ink-disabled);
+  padding:18px 16px; border-radius:10px;
+  font-size:12px; font-weight:600; color:var(--ink); text-align:center;
+  font-family:var(--font);
+  position:relative;
+  min-width:130px;
+}
+.same-file .file .name{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:18px; color:var(--charcoal); display:block; margin-bottom:2px;
+  letter-spacing:-0.01em;
+}
+.same-file .glyph{
+  font-family:var(--display); font-style:italic; font-size:34px;
+  color:var(--marigold); font-weight:500; line-height:1;
+}
+.same-file .merged{
+  position:absolute; bottom:-14px; left:50%; transform:translateX(-50%);
+  background:var(--marigold); color:var(--charcoal);
+  padding:4px 12px; border-radius:999px;
+  font-size:11px; font-weight:700; font-style:italic;
+  letter-spacing:.04em; text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* Visual: roundtrips before/after */
+.rtt{
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:30px;
+  position:relative;
+  transform:rotate(-1.1deg);
+}
+.rtt::before{
+  content:""; position:absolute; top:-9px; left:38px; width:74px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--mint) 0 8px, rgba(214,228,200,.7) 8px 14px);
+  transform:rotate(-4deg);
+}
+.rtt h4{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:18px; color:var(--ink-secondary); margin-bottom:14px;
+}
+.rtt .compare{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px}
+.rtt .col .num{
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:74px; line-height:.9; letter-spacing:-0.035em;
+  color:var(--charcoal);
+}
+.rtt .col .lab{font-size:12px; color:var(--ink-secondary); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.rtt .arrow{
+  font-family:var(--display); font-size:30px; color:var(--marigold);
+  font-style:italic; font-weight:500;
+}
+.rtt .col.from{opacity:.45}
+.rtt .col.from .num{color:var(--ink-secondary)}
+.rtt .dotrow{display:flex; gap:4px; flex-wrap:wrap; margin-top:8px; max-width:140px}
+.rtt .dotrow .dot{width:10px; height:10px; border-radius:50%; background:var(--ink-disabled)}
+.rtt .col.to .dotrow .dot{background:var(--marigold)}
+.rtt .col.to .dotrow .dot:nth-child(n+3){display:none}
+
+/* Visual: bug card (real bug) */
+.bug-card{
+  background:var(--white);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-postcard);
+  padding:30px;
+  position:relative;
+  transform:rotate(1.2deg);
+  border-top:6px solid var(--terracotta);
+}
+.bug-card .stamp{
+  position:absolute; top:14px; right:14px;
+  font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:10px; letter-spacing:.06em; text-transform:uppercase;
+  background:var(--terracotta); color:var(--white);
+  padding:5px 9px; border-radius:4px;
+  transform:rotate(4deg);
+}
+.bug-card .id{
+  font-family:var(--font); font-size:11px; font-weight:600;
+  color:var(--ink-secondary); letter-spacing:.04em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.bug-card h4{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:22px; letter-spacing:-0.02em; color:var(--charcoal);
+  margin-bottom:10px;
+}
+.bug-card p{
+  font-size:14px; line-height:1.6; color:var(--ink-secondary);
+  margin-bottom:14px;
+}
+.bug-card .phone{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 12px;
+  background:var(--cream); border-radius:8px;
+  font-family:var(--font); font-feature-settings:"tnum";
+  font-size:13px; font-weight:600;
+}
+.bug-card .phone .strike{color:var(--terracotta-deep); text-decoration:line-through; text-decoration-thickness:2px}
+.bug-card .commit{
+  font-size:11.5px; font-style:italic; color:var(--ink-secondary);
+  margin-top:14px; font-weight:500;
+}
+
+/* =========================================================
+   ============== AHA MOMENTS GALLERY ======================
+   ========================================================= */
+.aha-section{background:var(--ivory); position:relative}
+.aha-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+  gap:24px;
+  margin-top:36px;
+}
+.aha{
+  background:var(--cream);
+  border-radius:var(--r-card);
+  padding:28px 26px 30px;
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  overflow:hidden;
+  min-height:300px;
+  display:grid; grid-template-rows:1fr auto;
+  gap:14px;
+  transition:transform .35s var(--ease-std), box-shadow .35s var(--ease-std);
+}
+.aha:hover{transform:translateY(-3px); box-shadow:var(--shadow-paper-hover)}
+.aha:nth-child(1){transform:rotate(-0.6deg)}
+.aha:nth-child(2){transform:rotate(0.5deg)}
+.aha:nth-child(3){transform:rotate(-0.4deg)}
+.aha:nth-child(4){transform:rotate(0.7deg)}
+.aha:nth-child(5){transform:rotate(-0.5deg)}
+.aha:nth-child(6){transform:rotate(0.6deg)}
+.aha:nth-child(7){transform:rotate(-0.8deg)}
+.aha:nth-child(8){transform:rotate(0.4deg)}
+.aha:nth-child(9){transform:rotate(-0.3deg)}
+.aha:hover{transform:translateY(-3px) rotate(0deg) !important}
+
+.aha .stage{
+  display:grid; place-items:center;
+  background:var(--ivory); border-radius:14px;
+  min-height:170px;
+  position:relative; overflow:hidden;
+}
+.aha .meta{display:grid; gap:5px}
+.aha .meta .key{
+  font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary);
+}
+.aha .meta .name{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:21px; color:var(--charcoal); letter-spacing:-0.02em;
+  line-height:1.1;
+}
+.aha .meta .desc{font-size:13.5px; color:var(--ink-secondary); line-height:1.55}
+
+/* ----- Demo: Polaroid develop ----- */
+@keyframes polaroid-develop {
+  0%   { background:linear-gradient(180deg, var(--cream) 0%, var(--cream) 100%); filter:blur(8px) saturate(0.2); opacity:.4 }
+  40%  { background:linear-gradient(180deg, var(--warm) 0%, var(--peach-soft) 100%); filter:blur(3px) saturate(0.5); opacity:.7 }
+  80%  { filter:blur(0) saturate(0.95); opacity:.96 }
+  100% { background:linear-gradient(135deg, var(--peach-soft), var(--marigold-soft) 60%, var(--lilac-soft)); filter:blur(0) saturate(1); opacity:1 }
+}
+.demo-polaroid{
+  width:120px; aspect-ratio:1/1.05;
+  background:var(--cream);
+  border-radius:2px;
+  animation:polaroid-develop 2.2s ease-out infinite alternate;
+}
+.demo-polaroid-frame{
+  padding:10px 10px 28px; background:var(--white);
+  box-shadow:var(--shadow-paper);
+  position:relative; transform:rotate(-3deg);
+}
+.demo-polaroid-frame::before{
+  content:""; position:absolute; top:-7px; left:50%;
+  width:50px; height:16px;
+  background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px);
+  transform:translateX(-50%) rotate(-4deg);
+}
+
+/* ----- Demo: Letter drop into bubble ----- */
+@keyframes letter-drop-demo {
+  0%   { opacity:0; transform:translateY(-60px) scale(0.55) rotate(-8deg) }
+  18%  { opacity:1 }
+  60%  { opacity:1; transform:translateY(2px) scale(1.08) rotate(6deg) }
+  78%  { opacity:1; transform:translateY(-1px) scale(0.98) rotate(4deg) }
+  90%  { opacity:1; transform:translateY(0) scale(0.86) rotate(0) }
+  100% { opacity:0; transform:translateY(8px) scale(0.4) rotate(0) }
+}
+@keyframes bubble-receive-demo {
+  0%,80%,100% { transform:scale(1) }
+  88%       { transform:scale(1.14) }
+}
+.demo-mailbox{
+  position:relative; width:160px; height:140px;
+  display:grid; place-items:end center; padding-bottom:16px;
+}
+.demo-bubble{
+  width:80px; height:60px;
+  background:var(--ivory);
+  border-radius:18px 18px 18px 6px;
+  box-shadow:var(--shadow-paper);
+  display:grid; place-items:center;
+  position:relative;
+  animation:bubble-receive-demo 2.6s var(--ease-spring) infinite;
+}
+.demo-bubble::after{
+  content:"✉"; font-size:22px; color:var(--charcoal);
+  font-family:var(--display); font-style:normal;
+}
+.demo-letter{
+  position:absolute; top:0; left:50%; transform:translateX(-50%);
+  font-size:32px; color:var(--terracotta);
+  animation:letter-drop-demo 2.6s var(--ease-ink) infinite;
+}
+
+/* ----- Demo: Streak ribbon (real anims) ----- */
+.demo-ribbon{
+  position:relative;
+  width:84%; max-width:240px;
+  background:linear-gradient(135deg, var(--marigold) 0%, #F1B73C 100%);
+  border-radius:14px;
+  padding:14px 16px 14px 50px;
+  box-shadow:var(--shadow-paper);
+  color:var(--charcoal);
+  overflow:hidden;
+  transform:rotate(-2deg);
+}
+.demo-ribbon::before{
+  /* shimmer */
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+  animation:ribbon-shimmer-demo 3s linear infinite;
+  pointer-events:none;
+}
+@keyframes ribbon-shimmer-demo{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+.demo-ribbon .flame{
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  font-size:28px;
+  animation:flame-flicker-demo 1.8s cubic-bezier(.45,0,.55,1) infinite;
+  transform-origin:50% 90%;
+}
+@keyframes flame-flicker-demo{
+  0%,100% { transform:translateY(-50%) scale(1) rotate(0) }
+  22%     { transform:translateY(-50%) scale(1.06) rotate(-3deg) }
+  41%     { transform:translateY(-50%) scale(0.94) rotate(2deg) }
+  63%     { transform:translateY(-50%) scale(1.04) rotate(-2deg) }
+  82%     { transform:translateY(-50%) scale(0.97) rotate(1deg) }
+}
+.demo-ribbon .label{font-size:11px; font-weight:700; font-style:italic; opacity:.7; letter-spacing:.04em; text-transform:uppercase}
+.demo-ribbon .count{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:28px; letter-spacing:-0.02em; line-height:1;
+  margin-top:2px;
+}
+.demo-ribbon .count small{font-size:13px; font-family:var(--font); font-weight:600; margin-left:2px}
+.demo-ribbon .ember{
+  position:absolute; left:24px; bottom:18px;
+  width:5px; height:5px; border-radius:50%; background:var(--terracotta);
+  animation:ember-drift-demo 2.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+.demo-ribbon .ember.e2{left:32px; bottom:20px; animation-delay:.7s; background:var(--marigold-soft)}
+.demo-ribbon .ember.e3{left:20px; bottom:22px; animation-delay:1.4s; background:var(--terracotta)}
+@keyframes ember-drift-demo{
+  0%   { opacity:0; transform:translate(0,0) scale(.6) }
+  30%  { opacity:1 }
+  100% { opacity:0; transform:translate(6px,-30px) scale(.2) }
+}
+
+/* ----- Demo: Envelope flutter ----- */
+@keyframes envelope-flutter-demo {
+  0%,78%,100% { transform:rotate(0deg) }
+  82%  { transform:rotate(-6deg) translateY(-0.5px) }
+  87%  { transform:rotate(4deg) }
+  92%  { transform:rotate(-1deg) }
+}
+.demo-flutter{
+  width:64px; height:50px;
+  background:var(--ivory); border-radius:6px; border:2px solid var(--charcoal);
+  position:relative;
+  animation:envelope-flutter-demo 4.5s cubic-bezier(.45,0,.55,1) infinite;
+  display:grid; place-items:center;
+}
+.demo-flutter::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:50%;
+  background:var(--ivory);
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  border-bottom:2px solid var(--charcoal);
+}
+.demo-flutter .dot{
+  position:absolute; top:-6px; right:-6px;
+  width:18px; height:18px; border-radius:50%;
+  background:var(--terracotta);
+  box-shadow:0 0 0 2px var(--ivory), 0 0 0 4px rgba(244,168,154,.35);
+  animation:unread-breathe-demo 2.1s cubic-bezier(.45,0,.55,1) infinite;
+  display:grid; place-items:center;
+  font-size:10px; font-weight:700; color:var(--white);
+  font-family:var(--font); font-style:italic;
+}
+@keyframes unread-breathe-demo{
+  0%,100% { transform:scale(1); box-shadow:0 0 0 2px var(--ivory), 0 0 0 4px rgba(244,168,154,.35) }
+  50%     { transform:scale(1.08); box-shadow:0 0 0 2px var(--ivory), 0 0 0 8px rgba(244,168,154,0) }
+}
+
+/* ----- Demo: Washi rotate on hover ----- */
+.demo-washi-card{
+  width:160px; padding:14px 14px 24px;
+  background:var(--white); border-radius:8px;
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  transform:rotate(-3deg);
+  transition:transform .4s var(--ease-std);
+}
+.demo-washi-card:hover{transform:rotate(0deg) translateY(-2px)}
+.demo-washi-card .strip{
+  position:absolute; top:-9px; left:50%; transform:translateX(-50%) rotate(-4deg);
+  width:74%; height:22px;
+  background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px);
+  transition:transform .4s var(--ease-spring);
+}
+.demo-washi-card:hover .strip{transform:translateX(-50%) rotate(2deg)}
+.demo-washi-card .photo{
+  aspect-ratio:1/1;
+  background:linear-gradient(135deg, var(--mint-soft), var(--mint));
+  border-radius:3px;
+}
+
+/* ----- Demo: Wax seal send ----- */
+.demo-wax{
+  width:64px; height:64px; border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 30%, var(--terracotta) 0%, var(--terracotta-wax) 50%, #7F3626 100%);
+  box-shadow:0 6px 14px rgba(127,54,38,.35), inset 0 -6px 14px rgba(127,54,38,.3), inset 0 4px 10px rgba(255,255,255,.18);
+  display:grid; place-items:center;
+  color:var(--white);
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:22px; letter-spacing:-0.01em;
+  cursor:pointer;
+  transition:transform .25s var(--ease-spring);
+  position:relative;
+}
+.demo-wax::after{
+  content:""; position:absolute; inset:6px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);
+}
+.demo-wax:hover{transform:scale(1.06) rotate(-4deg)}
+.demo-wax:active{transform:scale(0.96)}
+
+/* ----- Demo: Pen draw save ----- */
+@keyframes pen-draw {
+  0%   { stroke-dashoffset:100 }
+  45%  { stroke-dashoffset:0 }
+  55%  { stroke-dashoffset:0 }
+  100% { stroke-dashoffset:100 }
+}
+.demo-pen{
+  width:200px; height:40px;
+}
+.demo-pen svg{width:100%; height:100%}
+.demo-pen path{
+  stroke:var(--charcoal); stroke-width:2; fill:none;
+  stroke-dasharray:100;
+  animation:pen-draw 3s cubic-bezier(.22,1,.36,1) infinite;
+  stroke-linecap:round;
+}
+.demo-pen .ink{
+  text-align:center; font-size:11px; font-style:italic; font-weight:600;
+  color:var(--ink-secondary); margin-top:6px; letter-spacing:.04em; text-transform:uppercase;
+}
+
+/* ----- Demo: Pinboard photo arrangement ----- */
+.demo-pinboard{
+  position:relative; width:200px; height:160px;
+}
+.demo-pinboard .pic{
+  position:absolute;
+  width:60px; aspect-ratio:1;
+  background:var(--white);
+  padding:5px 5px 16px;
+  box-shadow:var(--shadow-paper);
+  border-radius:2px;
+}
+.demo-pinboard .pic > i{
+  display:block; aspect-ratio:1; border-radius:1px;
+}
+.demo-pinboard .p1{top:0; left:10px; transform:rotate(-8deg)}
+.demo-pinboard .p2{top:14px; left:74px; transform:rotate(5deg)}
+.demo-pinboard .p3{top:24px; right:0; transform:rotate(-3deg)}
+.demo-pinboard .p4{bottom:6px; left:0; transform:rotate(4deg)}
+.demo-pinboard .p5{bottom:0; left:64px; transform:rotate(-6deg)}
+.demo-pinboard .p6{bottom:14px; right:8px; transform:rotate(8deg)}
+.demo-pinboard .pic.p1 > i{background:linear-gradient(135deg, var(--peach), var(--peach-soft))}
+.demo-pinboard .pic.p2 > i{background:linear-gradient(135deg, var(--mint), var(--mint-soft))}
+.demo-pinboard .pic.p3 > i{background:linear-gradient(135deg, var(--lilac), var(--lilac-soft))}
+.demo-pinboard .pic.p4 > i{background:linear-gradient(135deg, var(--butter), var(--butter-soft))}
+.demo-pinboard .pic.p5 > i{background:linear-gradient(135deg, var(--sky), var(--sky-soft))}
+.demo-pinboard .pic.p6 > i{background:linear-gradient(135deg, var(--peach-soft), var(--lilac-soft))}
+.demo-pinboard .pic.p2::before, .demo-pinboard .pic.p5::before{
+  content:""; position:absolute; top:-6px; left:50%; transform:translateX(-50%) rotate(-4deg);
+  width:36px; height:12px;
+  background:repeating-linear-gradient(90deg, var(--butter) 0 6px, rgba(245,228,184,.7) 6px 10px);
+}
+
+/* ----- Demo: Online pulse ----- */
+@keyframes online-pulse{
+  0%   { box-shadow:0 0 0 0 rgba(105,178,120,.4); opacity:1 }
+  100% { box-shadow:0 0 0 12px rgba(105,178,120,0); opacity:1 }
+}
+.demo-online{
+  width:14px; height:14px; border-radius:50%; background:var(--success);
+  position:relative;
+}
+.demo-online::after{
+  content:""; position:absolute; inset:0; border-radius:50%; background:var(--success);
+  animation:online-pulse 2.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+.demo-online-wrap{
+  display:flex; align-items:center; gap:18px; padding:8px 14px;
+  background:var(--ivory); border-radius:999px;
+  box-shadow:var(--shadow-paper);
+}
+.demo-online-wrap span{
+  font-size:13px; font-weight:500; color:var(--ink-secondary);
+  font-style:italic;
+}
+
+/* =========================================================
+   ============== FEATURE HIGHLIGHTS =======================
+   ========================================================= */
+.features-section{background:var(--cream); position:relative}
+.feat-grid{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:24px;
+  margin-top:36px;
+}
+.feat{
+  grid-column:span 12;
+  background:var(--ivory);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  padding:32px 30px 34px;
+  position:relative; overflow:hidden;
+}
+@media (min-width:880px){
+  .feat.half{grid-column:span 6}
+  .feat.third{grid-column:span 4}
+  .feat.two-thirds{grid-column:span 8}
+}
+.feat .head{
+  display:flex; align-items:center; gap:12px; margin-bottom:14px;
+}
+.feat .head .pill{
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 10px; border-radius:999px;
+  background:var(--marigold-soft); color:var(--charcoal);
+}
+.feat h3{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:28px; letter-spacing:-0.025em; color:var(--charcoal);
+  line-height:1.1; margin-bottom:8px; max-width:18ch;
+}
+.feat p{
+  font-size:14.5px; line-height:1.65;
+  color:var(--ink-secondary); max-width:50ch;
+}
+.feat .stage{
+  margin-top:20px;
+  background:var(--cream); border-radius:14px;
+  padding:20px;
+  min-height:200px;
+  display:grid; place-items:center;
+  position:relative; overflow:hidden;
+}
+
+/* Paper map (Snapchat-style) demo */
+.demo-map{
+  width:100%; max-width:360px; aspect-ratio:1.4/1;
+  background:
+    linear-gradient(135deg, var(--warm), var(--cream));
+  border-radius:14px;
+  position:relative; overflow:hidden;
+  box-shadow:var(--shadow-paper);
+}
+.demo-map::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(245,201,76,.18) 0%, transparent 18%),
+    radial-gradient(circle at 65% 55%, rgba(244,168,154,.16) 0%, transparent 22%),
+    radial-gradient(circle at 80% 30%, rgba(214,228,200,.22) 0%, transparent 18%),
+    radial-gradient(circle at 40% 80%, rgba(221,209,230,.2) 0%, transparent 20%);
+}
+.demo-map::after{
+  content:""; position:absolute; inset:0; opacity:.18; mix-blend-mode:multiply;
+  background-image:
+    linear-gradient(90deg, rgba(31,26,29,.1) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(31,26,29,.1) 1px, transparent 1px);
+  background-size:34px 34px;
+}
+.demo-map .pin{
+  position:absolute;
+  width:24px; height:24px; border-radius:50% 50% 50% 0;
+  background:var(--charcoal);
+  display:grid; place-items:center;
+  color:var(--marigold);
+  transform:rotate(-45deg);
+  box-shadow:0 4px 8px rgba(31,26,29,.18);
+  font-size:11px; font-weight:700;
+  z-index:2;
+}
+.demo-map .pin .lab{
+  position:absolute; top:-28px; left:50%; transform:translateX(-50%) rotate(45deg);
+  background:var(--ivory); color:var(--charcoal);
+  padding:3px 8px; border-radius:999px;
+  font-size:10px; font-style:italic; font-weight:600;
+  white-space:nowrap;
+  box-shadow:var(--shadow-paper);
+}
+.demo-map .pin-1{top:30%; left:22%}
+.demo-map .pin-2{top:55%; left:48%}
+.demo-map .pin-3{top:38%; left:72%}
+.demo-map .pal{
+  position:absolute;
+  width:30px; height:30px; border-radius:50%;
+  border:2px solid var(--white); box-shadow:var(--shadow-paper);
+  z-index:3;
+}
+.demo-map .pal-1{top:62%; left:18%; background:linear-gradient(135deg, var(--peach), var(--peach-soft))}
+.demo-map .pal-2{top:18%; left:55%; background:linear-gradient(135deg, var(--mint), var(--mint-soft))}
+.demo-map .pal-3{top:70%; left:74%; background:linear-gradient(135deg, var(--lilac), var(--lilac-soft))}
+
+/* Postcard demo */
+.demo-postcard{
+  width:90%; max-width:300px;
+  background:var(--ivory);
+  border-radius:14px;
+  box-shadow:var(--shadow-postcard);
+  padding:20px 22px 24px;
+  position:relative;
+  transform:rotate(-1.5deg);
+}
+.demo-postcard::before{
+  content:""; position:absolute; top:-9px; left:30px;
+  width:64px; height:18px;
+  background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px);
+  transform:rotate(-4deg);
+}
+.demo-postcard .text-area{
+  background:
+    repeating-linear-gradient(0deg, transparent 0 26px, rgba(31,26,29,.08) 26px 27px);
+  min-height:80px;
+  padding-top:0;
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:16px; line-height:27px;
+  color:var(--charcoal);
+}
+.demo-postcard .row{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:18px;
+}
+.demo-postcard .meta{font-size:11px; color:var(--ink-secondary); font-style:italic}
+
+/* Inbox row with letter-drop */
+.demo-inbox{
+  display:grid; gap:8px; width:100%; max-width:320px;
+}
+.demo-inbox .row{
+  display:grid; grid-template-columns:auto 1fr auto; gap:14px;
+  background:var(--ivory); padding:12px 14px; border-radius:12px;
+  align-items:center; box-shadow:var(--shadow-paper);
+  position:relative;
+}
+.demo-inbox .row:nth-child(odd){transform:rotate(-0.5deg)}
+.demo-inbox .row:nth-child(even){transform:rotate(0.4deg)}
+.demo-inbox .ava{width:36px; height:36px; border-radius:50%}
+.demo-inbox .ava.a{background:linear-gradient(135deg, var(--peach), var(--peach-soft))}
+.demo-inbox .ava.b{background:linear-gradient(135deg, var(--mint), var(--mint-soft))}
+.demo-inbox .ava.c{background:linear-gradient(135deg, var(--lilac), var(--lilac-soft))}
+.demo-inbox .name{font-size:14px; font-weight:600; color:var(--charcoal); margin-bottom:2px}
+.demo-inbox .snippet{font-size:12px; color:var(--ink-secondary)}
+.demo-inbox .badge{
+  font-size:10px; font-weight:700; font-style:italic;
+  color:var(--white); background:var(--terracotta);
+  padding:3px 8px; border-radius:999px;
+  box-shadow:0 0 0 2px var(--ivory), 0 0 0 4px rgba(244,168,154,.35);
+  animation:unread-breathe-demo 2.1s cubic-bezier(.45,0,.55,1) infinite;
+}
+
+/* Voice phrases (feature: voice and copy) */
+.voice-phrases{
+  display:grid; gap:10px; width:100%;
+}
+.voice-phrases .phrase{
+  background:var(--cream); padding:12px 16px; border-radius:10px;
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:18px; color:var(--charcoal); letter-spacing:-0.015em;
+  position:relative;
+}
+.voice-phrases .phrase small{
+  display:block; font-family:var(--font); font-style:italic; font-weight:600;
+  font-size:11px; color:var(--ink-secondary); letter-spacing:.04em;
+  text-transform:uppercase; margin-bottom:4px;
+}
+
+/* =========================================================
+   ============== COMMITS RECEIPT ROLL =====================
+   ========================================================= */
+.commits-section{background:var(--warm); position:relative}
+.commits-section .lead{max-width:60ch}
+.receipt-roll{
+  background:var(--ivory);
+  border-radius:var(--r-card) var(--r-card) 6px 6px;
+  padding:32px 32px 14px;
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  max-width:var(--reading);
+  margin:40px auto 0;
+  font-family:var(--font);
+}
+.receipt-roll::before{
+  /* receipt-head perforation */
+  content:""; position:absolute;
+  top:-9px; left:50%; transform:translateX(-50%) rotate(-1deg);
+  width:120px; height:20px;
+  background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px);
+}
+.receipt-roll::after{
+  /* torn bottom edge */
+  content:"";
+  position:absolute; left:0; right:0; bottom:-22px;
+  height:22px;
+  background-color:var(--ivory);
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 32' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1200,0 L1200,12 Q1140,30 1080,16 T960,18 T840,14 T720,22 T600,16 T480,20 T360,14 T240,18 T120,12 T0,16 Z'/%3E%3C/svg%3E");
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 32' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1200,0 L1200,12 Q1140,30 1080,16 T960,18 T840,14 T720,22 T600,16 T480,20 T360,14 T240,18 T120,12 T0,16 Z'/%3E%3C/svg%3E");
+  mask-size:100% 100%; -webkit-mask-size:100% 100%;
+  filter:drop-shadow(0 6px 14px rgba(31,26,29,.05));
+}
+.receipt-head{
+  display:flex; justify-content:space-between; gap:10px;
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary);
+  padding-bottom:14px; margin-bottom:8px;
+  border-bottom:1px dashed rgba(31,26,29,.18);
+  flex-wrap:wrap;
+}
+.receipt-head .branch{
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--charcoal);
+}
+.receipt-head .branch::before{
+  content:""; width:6px; height:6px; border-radius:50%; background:var(--success);
+}
+.receipt-row{
+  display:grid; grid-template-columns:auto auto 1fr;
+  gap:12px 14px; align-items:baseline;
+  padding:12px 0;
+  font-size:14.5px; line-height:1.55;
+}
+.receipt-row + .receipt-row{border-top:1px dashed rgba(31,26,29,.08)}
+.receipt-row .hash{
+  font-family:'Sora',ui-monospace,monospace;
+  font-weight:600; font-feature-settings:"tnum","cv11";
+  font-size:11px; padding:3px 7px; border-radius:4px;
+  background:var(--surface-mid); color:var(--ink-secondary);
+  letter-spacing:0; white-space:nowrap;
+}
+.receipt-row .scope{
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:10.5px; padding:3px 9px; border-radius:999px;
+  letter-spacing:.04em; text-transform:lowercase;
+  white-space:nowrap;
+}
+.receipt-row .scope.sc-feat   {background:var(--mint);   color:var(--charcoal)}
+.receipt-row .scope.sc-fix    {background:var(--peach);  color:var(--terracotta-deep)}
+.receipt-row .scope.sc-perf   {background:var(--butter); color:var(--charcoal)}
+.receipt-row .scope.sc-ui     {background:var(--lilac);  color:var(--charcoal)}
+.receipt-row .scope.sc-docs   {background:var(--sky);    color:var(--charcoal)}
+.receipt-row .scope.sc-chore  {background:var(--surface-mid); color:var(--ink-secondary)}
+.receipt-row .msg{
+  font-family:var(--font); font-style:italic; font-weight:500;
+  color:var(--ink); line-height:1.55;
+}
+.receipt-row .msg em{font-weight:700; font-style:italic; color:var(--charcoal); background:var(--butter-soft); padding:0 .15em}
+.receipt-footnote{
+  margin-top:14px; padding-top:14px;
+  border-top:1px dashed rgba(31,26,29,.18);
+  font-size:11px; color:var(--ink-disabled);
+  font-style:italic; font-weight:500;
+  text-align:center; letter-spacing:.02em;
+}
+
+@media (max-width:640px){
+  .receipt-roll{padding:24px 18px 12px}
+  .receipt-row{
+    grid-template-columns:auto auto;
+    grid-template-rows:auto auto;
+  }
+  .receipt-row .msg{grid-column:1 / -1; padding-top:2px}
+}
+
+/* =========================================================
+   ============== TIMELINE PINBOARD ========================
+   ========================================================= */
+.pinboard-section{background:var(--warm); position:relative}
+.pinboard{
+  position:relative; padding:50px 0 30px;
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  gap:24px;
+}
+.pin{
+  background:var(--ivory);
+  padding:22px 22px 24px;
+  border-radius:14px;
+  box-shadow:var(--shadow-paper);
+  position:relative;
+}
+.pin:nth-child(1){transform:rotate(-1.5deg) translateY(-4px)}
+.pin:nth-child(2){transform:rotate(1deg) translateY(8px)}
+.pin:nth-child(3){transform:rotate(-0.6deg)}
+.pin:nth-child(4){transform:rotate(1.4deg) translateY(-2px)}
+.pin:nth-child(5){transform:rotate(-0.9deg) translateY(6px)}
+.pin:nth-child(6){transform:rotate(1.2deg)}
+.pin::before{
+  content:""; position:absolute;
+  top:-8px; left:50%; transform:translateX(-50%) rotate(-3deg);
+  width:54px; height:18px; opacity:.92;
+}
+.pin:nth-child(1)::before{background:repeating-linear-gradient(90deg, var(--butter) 0 8px, rgba(245,228,184,.7) 8px 14px)}
+.pin:nth-child(2)::before{background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px)}
+.pin:nth-child(3)::before{background:repeating-linear-gradient(90deg, var(--mint) 0 8px, rgba(214,228,200,.7) 8px 14px)}
+.pin:nth-child(4)::before{background:repeating-linear-gradient(90deg, var(--lilac) 0 8px, rgba(221,209,230,.7) 8px 14px)}
+.pin:nth-child(5)::before{background:repeating-linear-gradient(90deg, var(--sky) 0 8px, rgba(208,218,232,.7) 8px 14px)}
+.pin:nth-child(6)::before{background:repeating-linear-gradient(90deg, var(--peach) 0 8px, rgba(247,212,195,.7) 8px 14px)}
+.pin .day{
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:14px; color:var(--ink-secondary);
+  margin-bottom:6px; letter-spacing:0.005em;
+}
+.pin h4{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:20px; letter-spacing:-0.02em;
+  line-height:1.2; color:var(--charcoal);
+  margin-bottom:8px;
+}
+.pin p{font-size:14px; line-height:1.55; color:var(--ink-secondary)}
+
+/* =========================================================
+   ============== QUIET RULES ==============================
+   ========================================================= */
+.rules-section{background:var(--cream)}
+.rules{display:grid; gap:14px; margin-top:28px; max-width:var(--reading)}
+.rule{
+  display:grid; grid-template-columns:auto 1fr; gap:14px;
+  font-size:15.5px; line-height:1.7;
+  color:var(--ink); align-items:start;
+}
+.rule .bullet{
+  display:inline-block; width:8px; height:8px; border-radius:50%;
+  background:var(--charcoal); margin-top:11px;
+}
+.rule em{font-weight:700; font-style:italic}
+
+/* =========================================================
+   ============== CUTTING ROOM FLOOR =======================
+   ========================================================= */
+.cuts-section{background:var(--cream); position:relative}
+.cuts-section .lead{max-width:60ch}
+.cuts-grid{
+  display:grid; gap:24px;
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+  margin-top:36px;
+}
+.cut{
+  background:var(--ivory);
+  padding:34px 28px 32px;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-paper);
+  position:relative;
+  transition:transform .3s var(--ease-std), box-shadow .3s var(--ease-std);
+}
+.cut:nth-child(1){transform:rotate(-1deg)}
+.cut:nth-child(2){transform:rotate(0.7deg)}
+.cut:nth-child(3){transform:rotate(-0.5deg)}
+.cut:nth-child(4){transform:rotate(1deg)}
+.cut:hover{transform:translateY(-3px) rotate(0deg); box-shadow:var(--shadow-paper-hover)}
+
+.cut .washi{
+  position:absolute; top:-9px; left:32px;
+  width:74px; height:18px;
+  opacity:.95; transform:rotate(-4deg);
+}
+.cut .stamp{
+  position:absolute; top:14px; right:14px;
+  font-family:var(--font); font-style:italic; font-weight:700;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--terracotta-deep);
+  padding:6px 12px; border-radius:4px;
+  border:2.5px solid var(--terracotta-deep);
+  transform:rotate(9deg);
+  background:rgba(244,168,154,.08);
+}
+.cut .stamp::before{
+  content:""; position:absolute; inset:2px;
+  border:1px dashed rgba(166,74,58,.35);
+  border-radius:2px;
+  pointer-events:none;
+}
+.cut .key{
+  font-family:var(--font); font-weight:700; font-style:italic;
+  font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-secondary);
+  margin-bottom:6px; display:inline-block;
+  max-width:60%;
+}
+.cut h4{
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:22px; line-height:1.15; letter-spacing:-0.02em;
+  color:var(--charcoal);
+  margin-bottom:10px;
+}
+.cut p{
+  font-size:14.5px; line-height:1.65;
+  color:var(--ink-secondary);
+}
+.cut p em{font-style:italic; font-weight:600; color:var(--ink); background:var(--butter-soft); padding:0 .15em}
+
+/* =========================================================
+   ============== CLOSING LETTER ===========================
+   ========================================================= */
+.closing-section{background:var(--ivory); padding:120px 0 64px}
+.letter{
+  background:var(--white);
+  padding:56px clamp(28px,5vw,72px) 64px;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-postcard);
+  max-width:var(--reading);
+  margin:0 auto;
+  position:relative;
+}
+.letter::before{
+  content:""; position:absolute;
+  top:-10px; left:50%; transform:translateX(-50%) rotate(-1deg);
+  width:140px; height:22px;
+  background:repeating-linear-gradient(90deg, var(--marigold-soft) 0 8px, rgba(255,240,179,.7) 8px 14px);
+}
+.letter .eyebrow{margin-bottom:18px}
+.letter p{
+  font-size:17px; line-height:1.8; color:var(--ink);
+  margin-bottom:18px;
+}
+.letter p em{font-weight:700; font-style:italic}
+.letter p:first-of-type::first-letter{
+  font-family:var(--display); font-style:italic; font-weight:500;
+  font-size:74px; line-height:.85;
+  float:left; margin:8px 12px 0 0; color:var(--charcoal);
+  letter-spacing:-0.04em;
+}
+.letter .sign{
+  margin-top:32px; padding-top:24px;
+  border-top:1px solid rgba(31,26,29,.08);
+}
+.letter .sign .name{
+  font-family:var(--display); font-style:italic; font-weight:700;
+  font-size:30px; letter-spacing:-0.025em; color:var(--charcoal);
+  line-height:1;
+}
+.letter .sign .meta{
+  font-size:12px; color:var(--ink-secondary);
+  margin-top:8px; font-style:italic; font-weight:500;
+}
+
+/* =========================================================
+   ============== FOOTER ===================================
+   ========================================================= */
+footer{
+  padding:80px var(--gutter) 80px;
+  text-align:center;
+  position:relative;
+  background:var(--cream);
+}
+footer .wordmark{font-size:64px}
+footer .wordmark::after{content:"."; color:var(--marigold)}
+footer .credit{
+  margin-top:18px;
+  font-size:13px; color:var(--ink-secondary); font-weight:500;
+  max-width:46ch; margin-left:auto; margin-right:auto; line-height:1.7;
+}
+footer .credit em{font-weight:700; font-style:italic}
+footer .links{
+  margin-top:14px;
+  display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+  font-size:12.5px; font-weight:500; color:var(--ink-secondary);
+}
+
+/* =========================================================
+   ============== REVEAL ON SCROLL =========================
+   ========================================================= */
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .7s var(--ease-std), transform .7s var(--ease-std)}
+.reveal.in{opacity:1; transform:translateY(0)}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1; transform:none}
+}
+
+@media (max-width:640px){
+  section{padding:64px 0}
+  .cover{padding:96px var(--gutter) 64px}
+  .step{grid-template-columns:1fr; gap:8px}
+  .step .label{min-width:0}
+  .order-card{padding:36px 24px 40px}
+  .brand-grid{gap:16px}
+  .pastels{grid-template-columns:repeat(5,1fr)}
+  .radii{grid-template-columns:repeat(2,1fr)}
+  .principle-row{padding:48px 0}
+  .feat .stage{min-height:170px}
+  .closing-section{padding:80px 0 48px}
+  .letter{padding:40px 24px 48px}
+}
+</style>
+</head>
+<body>
+
+<!-- sticky chrome -->
+<div class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <span class="wordmark">galpal</span>
+    <span class="meta">
+      <span>Post-session read</span>
+      <span class="dot"></span>
+      <span>How we build</span>
+    </span>
+  </div>
+</div>
+
+<!-- reading progress -->
+<div class="read-progress" id="read-progress" aria-hidden="true"><i></i></div>
+
+<!-- ===================== COVER ===================== -->
+<header class="cover paper-grain">
+  <span class="cover-star" style="top:14vh; left:6vw; font-size:38px; transform:rotate(-12deg)">✦</span>
+  <span class="cover-star" style="bottom:18vh; right:38vw; font-size:22px; transform:rotate(18deg); color:var(--ink-disabled)">✦</span>
+  <span class="cover-star" style="top:22vh; right:18vw; font-size:14px; transform:rotate(-6deg); color:var(--terracotta)">✦</span>
+
+  <div class="cover-inner">
+    <div class="left">
+      <span class="issue-mark">
+        <span class="rule"></span>
+        <span>Issue 01</span>
+        <span class="marigold-dot"></span>
+        <span>16 May 2026</span>
+        <span class="rule"></span>
+      </span>
+
+      <h1>
+        <span class="row">How I</span>
+        <span class="row"><em>build,</em></span>
+        <span class="row">told through</span>
+        <span class="row"><em class="galpal">galpal</em></span>
+      </h1>
+
+      <p class="deck">
+        A manifesto. A worked example. One document. <strong>The order, the brand, the aha moments, the micro-interactions, the features.</strong> Eight principles, and the moments inside galpal where each of them was tested.
+      </p>
+
+      <div class="byline">
+        <span>Written by <a href="https://www.linkedin.com/in/harshitbadiger3008/" target="_blank" rel="noopener"><strong>Harshit</strong></a> <span aria-hidden="true">💛</span></span>
+        <span class="dot"></span>
+        <span>Built with the <a href="https://galpal.in/story"><strong>galpal team</strong></a></span>
+        <span class="dot"></span>
+        <span>Bangalore, 2026</span>
+      </div>
+    </div>
+
+    <div class="polaroid-stack" aria-hidden="true">
+      <div class="polaroid p-day0">
+        <span class="washi washi-butter"></span>
+        <div class="photo"></div>
+        <div class="caption">where it began</div>
+      </div>
+      <div class="polaroid p-mvp">
+        <span class="washi washi-peach"></span>
+        <div class="photo"></div>
+        <div class="caption">day one, end to end</div>
+      </div>
+      <div class="polaroid p-brand">
+        <span class="washi washi-lilac"></span>
+        <div class="photo"></div>
+        <div class="caption">written from the audit</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== VOICE NOTE ===================== -->
+<section style="padding-top:0; padding-bottom:64px">
+  <div class="wrap">
+    <div class="voice-note reveal">
+      <span class="eyebrow">A small note about how this reads</span>
+      <p>
+        This letter is written in <em>galpal's</em> voice. Same warmth. No em dashes anywhere. No corporate phrases. No <span class="ink-highlight">unlock</span>, no <span class="ink-highlight">safe space</span>, no <span class="ink-highlight">authentic connections</span>. No exclamation marks where a comma will do. Specific where it can be, gentle where it should be.
+      </p>
+      <p>
+        One thing's different. Inside the product, every word is lowercase, because that's the right register for a UI that lives in your pocket. Here, in a letter to builders, normal case feels right. <em>The voice is the same.</em> The casing is the medium speaking. The product is UI. This is prose. Both deserve to be read.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHAPE ===================== -->
+<section>
+  <div class="wrap reading">
+    <div class="section-eyebrow reveal"><span class="eyebrow">The shape of thirty days</span></div>
+    <h2 class="reveal">One weekend of paperwork. One day of code. Four weeks of finishing.</h2>
+
+    <p class="lead reveal">
+      galpal began on a Tuesday with a 1,109-line PRD, a 1,250-line implementation guide, and a brand book that did not exist yet. There was no code.
+    </p>
+    <p class="body reveal">
+      The next day, the repo went from <code>create-next-app</code> to <strong>a complete MVP</strong> in a single commit. A women-only friendship PWA. Auth, onboarding, events, circles, games, chat, profile. Built by the <a href="https://galpal.in/story">galpal team</a>, Claude Code in the loop. No separate backend. No UI library.
+    </p>
+    <p class="body reveal">
+      Everything after that was finishing. Listening to real users in Bangalore. Fixing the bugs that real women hit. Writing the brand book <strong>from the codebase we'd already built</strong>. Using Stitch over MCP to iterate the system against generated screens. Normalizing every component to that book. Building the landing page once we knew what we were selling. Then a week of making the app feel present instead of arriving.
+    </p>
+
+    <div class="shape-strip reveal" aria-label="numbers at a glance">
+      <div class="stat">
+        <div class="num">156<small>commits</small></div>
+        <div class="label">Over thirty days, on a personal project, alongside a full-time PM role.</div>
+      </div>
+      <div class="stat">
+        <div class="num">1<small>day</small></div>
+        <div class="label">From empty repo to a working MVP in production.</div>
+      </div>
+      <div class="stat">
+        <div class="num">34<small>P0+P1 bugs</small></div>
+        <div class="label">Fixed in one commit, before any new feature shipped that week.</div>
+      </div>
+      <div class="stat">
+        <div class="num">0<small>UI libs</small></div>
+        <div class="label">No shadcn, no MUI, no Radix. Every component built to the spec.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PULL QUOTE ===================== -->
+<div class="pull reveal">
+  <blockquote>
+    Most build playbooks teach the order wrong. They start with the <em>brand,</em> and ask the product to fit.
+  </blockquote>
+  <cite>From <em>galpal</em>, Issue 01</cite>
+</div>
+
+<!-- ===================== BUILD ORDER ===================== -->
+<section>
+  <div class="wrap reading">
+    <div class="section-eyebrow reveal"><span class="eyebrow">The order matters</span></div>
+    <h2 class="reveal">We didn't design the brand first. We earned it.</h2>
+
+    <p class="lead reveal">
+      By the time the product ships, the brand has hardened into a guess and the product has to bend to fit it. The brand was always a hypothesis, but the team treats it like a constraint.
+    </p>
+    <p class="body reveal">
+      galpal was built backwards from that, on purpose. The order matters more than the principles, because <strong>the order is what made the principles affordable.</strong>
+    </p>
+  </div>
+
+  <div class="wrap" style="margin-top:36px">
+    <div class="order-card reveal">
+      <span class="eyebrow">How galpal actually got built</span>
+
+      <div class="step" style="margin-top:18px">
+        <div class="label">Step 1<span class="sub">Day 0</span></div>
+        <div>
+          <h4>We wrote the problem document.</h4>
+          <p>1,109 lines. 80 sources, 50 community posts, 13 rounds of critique. The point wasn't a long doc. It was making the problem so specific that any line of it could be defended against a hostile stranger. <em>Then we stopped revisiting it.</em></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 2<span class="sub">Day 1</span></div>
+        <div>
+          <h4>We shipped the MVP, end to end.</h4>
+          <p>One day from <code>create-next-app</code> to a working women-only friendship PWA, built by the <a href="https://galpal.in/story">galpal team</a> with Claude Code in the loop. Auth, onboarding, events, circles, games, chat, profile. The visual choices in that first commit were tentative: cream surface, Sora type, early polaroid framing. <em>Working hypotheses, not rules.</em> We did not write the brand book first.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 3</div>
+        <div>
+          <h4>We branded through Stitch over MCP. Many rounds.</h4>
+          <p>Before any brand book existed, we piped our early visual hypotheses into <strong>Stitch</strong> through the Model Context Protocol and let it generate screens against them. We audited what came back. Some matched what we'd built; some pointed at directions we hadn't seen yet. We adjusted. We re-generated. We adjusted again. Round after round, the visual language got sharper, both directions feeding each other. Then one round came back and we both said it out loud: <em>this is it.</em> That was the brand, earned, not designed.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 4</div>
+        <div>
+          <h4>We wrote the brand book from what had converged.</h4>
+          <p>Only then did we write it down. Sora as the only typeface. Cream as the floor. Marigold capped at five percent. Polaroids, washi tape, torn edges, ink highlights, all of it. The book was not the seed of the brand. It was the receipt of the iterations. The commit reads: <strong>docs(brand): add brand guide and template from codebase audit.</strong> <em>An interactive brand visualizer shipped beside it the same day.</em></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 5</div>
+        <div>
+          <h4>We listened, then fixed the embarrassing things.</h4>
+          <p>Real women in Bangalore opened the build. Thirty-four bugs came back. We landed them in one commit before adding a single new feature. The <code>91</code>-prefix phone bug. The iOS install sheet. Focus traps. 44px touch targets. <em>The bugs taught us what mattered, in the voice the brand book had just locked in.</em></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 6</div>
+        <div>
+          <h4>We normalized the codebase to the brand book.</h4>
+          <p>Every component had to match the book and the bug fixes had to honour it too. Sora-only across the codebase. 8px grid normalized across fifteen components. Brand color tokens enforced repo-wide. Icon strokes and radius aligned. <em>The brand book finally constrained the code, because the code had already taught us the brand.</em></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 7<span class="sub">Day 5</span></div>
+        <div>
+          <h4>We built the landing page.</h4>
+          <p>Not before. After. By the time <code>landing.html</code> shipped, we knew what we were selling, in galpal's voice, using galpal's metaphor, against the brand book galpal's product had earned. Polaroid hero. How-it-works as tilted pastel cards with washi tape. Pricing CTAs in voice. A Product Hunt badge once we'd earned one. <strong>The landing page was the easy part. It was a faithful expression of work that already existed.</strong></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="label">Step 8<span class="sub">Day 11</span></div>
+        <div>
+          <h4>We made performance feel like presence.</h4>
+          <p>Fifteen network roundtrips became two. Photos developed like polaroids. Skeletons got washi tape. The brand book moved next to the agent instructions so they could never drift apart. <em>If you notice nothing, that's the point.</em></p>
+        </div>
+      </div>
+
+      <div class="session-callout">
+        <span class="eyebrow">If you're running a workshop on how to build like this</span>
+        <p>Mirror the order in your sessions. The manifesto isn't the principles. The manifesto is the order:</p>
+        <ol>
+          <li><strong>Sharpen the problem</strong> until it's defendable, then stop touching it.</li>
+          <li><strong>Build the MVP,</strong> end to end. Ugly is fine. The loop matters.</li>
+          <li><strong>Iterate on branding through a design tool over MCP.</strong> Many rounds. Wait for the moment that feels like "this is it."</li>
+          <li><strong>Write the brand book</strong> from what the iterations converged on, not before.</li>
+          <li><strong>Listen,</strong> then fix what real users hit, in the voice the book just locked in.</li>
+          <li><strong>Normalize the codebase</strong> to the brand book you just earned.</li>
+          <li><strong>Build the landing page,</strong> now that you know what you're selling.</li>
+          <li><strong>Make performance feel like presence.</strong></li>
+        </ol>
+        <p style="margin-top:16px">A brand book written before any code is a wishlist. A brand book written after a working product, and stress-tested against a design tool, is a contract.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STITCH + MCP MOMENT ===================== -->
+<section class="stitch-spread paper-grain">
+  <div class="wrap">
+    <div class="section-eyebrow reveal"><span class="eyebrow">The Stitch ↔ MCP moment</span></div>
+    <h2 class="reveal">Many rounds, until this was it.</h2>
+
+    <div class="stitch-grid">
+      <div class="stitch-body reveal">
+        <p class="lead">Stitch is Google's UI generator. MCP is the Model Context Protocol that lets it talk to your editor without leaving the room. We wired them together so the brand could prove itself, one round at a time.</p>
+        <p class="body">
+          <strong>The flow.</strong> We fed our early visual hypotheses, the MVP's tentative type, surfaces, and components, into Stitch through MCP. Stitch generated full screens in that direction. We brought the results back into the repo and held them next to what we'd hand-built. Then we adjusted, in both directions, and generated again.
+        </p>
+        <p class="body">
+          <strong>Why so many rounds.</strong> When generated screens looked wrong but our hand-built version felt right, the rule wasn't written down yet. When generated screens looked right but our hand-built version had drifted, the code had a bug. <em>Both errors taught us something.</em> Round after round, the visual language got sharper. The brand book did not yet exist. We were iterating <em>toward</em> it.
+        </p>
+        <p class="body">
+          <strong>The moment.</strong> One round came back and we both said it out loud. <em>This is it.</em> Generated and hand-built were indistinguishable, the voice carried through every screen, and nothing on the canvas asked for further explanation. That moment was the brand, earned through iteration. The brand book that exists today is the receipt of that moment, not the seed it started from.
+        </p>
+      </div>
+
+      <div class="stitch-loop reveal" aria-hidden="true">
+        <svg class="loop-arrows" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="ah-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#F5C94C"/>
+            </marker>
+          </defs>
+          <path d="M 30,18 C 45,8 55,8 68,18" marker-end="url(#ah-loop)"/>
+          <path d="M 85,30 C 95,42 95,58 85,70" marker-end="url(#ah-loop)"/>
+          <path d="M 70,82 C 55,92 45,92 32,82" marker-end="url(#ah-loop)"/>
+          <path d="M 15,70 C 5,58 5,42 15,30" marker-end="url(#ah-loop)"/>
+        </svg>
+
+        <div class="loop-grid">
+          <article class="loop-node n1">
+            <span class="washi" aria-hidden="true"></span>
+            <span class="step">step 1, the build now</span>
+            <h4>visual state</h4>
+            <p>tokens, surfaces, components as they stand this round</p>
+          </article>
+          <article class="loop-node n2">
+            <span class="washi" aria-hidden="true"></span>
+            <span class="step">step 2, the tool</span>
+            <h4>Stitch via MCP</h4>
+            <p>generates screens against the current state</p>
+          </article>
+          <article class="loop-node n3">
+            <span class="washi" aria-hidden="true"></span>
+            <span class="step">step 4, refined</span>
+            <h4>the build, updated</h4>
+            <p>tokens and components adjusted for the next round</p>
+          </article>
+          <article class="loop-node n4">
+            <span class="washi" aria-hidden="true"></span>
+            <span class="step">step 3, the diff</span>
+            <h4>the audit</h4>
+            <p>does generated match hand-built?</p>
+          </article>
+        </div>
+
+        <div class="loop-center">until<br>this is it</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRAND SYSTEM SPREAD ===================== -->
+<section class="brand-spread paper-grain">
+  <div class="wrap-wide">
+    <div class="section-eyebrow reveal"><span class="eyebrow">The brand book, decoded</span></div>
+    <h2 class="reveal">What the system actually is, when you open it up.</h2>
+    <p class="lead reveal" style="max-width:60ch">
+      Surfaces stacked from warm floor up to floating white. One typeface doing all the work through weight and italic. A single reward colour, capped. Five stitch pastels with their soft washes. Six textures earning their place on every screen. <em>The opinionated minimum, held without exception.</em>
+    </p>
+
+    <div class="brand-grid">
+      <!-- Surfaces -->
+      <div class="brand-card half reveal">
+        <div class="cap">Surfaces, light to elevated</div>
+        <h3>The floor is warm. The room rises into white.</h3>
+        <div class="surface-stack">
+          <div class="surface-row" style="background:#F5EFE1">
+            <div class="swatch" style="background:#F5EFE1; border:1px solid rgba(31,26,29,.1)"></div>
+            <div class="name">cream<small>page background, the floor</small></div>
+            <div class="hex">#F5EFE1</div>
+          </div>
+          <div class="surface-row" style="background:#F9F3E5">
+            <div class="swatch" style="background:#F9F3E5"></div>
+            <div class="name">warm<small>surface container low</small></div>
+            <div class="hex">#F9F3E5</div>
+          </div>
+          <div class="surface-row" style="background:#F3EDDF">
+            <div class="swatch" style="background:#F3EDDF"></div>
+            <div class="name">surface mid<small>shimmer base</small></div>
+            <div class="hex">#F3EDDF</div>
+          </div>
+          <div class="surface-row" style="background:#FDFBF4">
+            <div class="swatch" style="background:#FDFBF4"></div>
+            <div class="name">ivory<small>elevated paper, cards, panels</small></div>
+            <div class="hex">#FDFBF4</div>
+          </div>
+          <div class="surface-row" style="background:#FFFFFF">
+            <div class="swatch" style="background:#FFFFFF; border:1px solid rgba(31,26,29,.06)"></div>
+            <div class="name">white<small>floating, modals, popovers</small></div>
+            <div class="hex">#FFFFFF</div>
+          </div>
+        </div>
+        <p class="note">No dark mode. Ever. The warm light palette is the identity. Dark mode would not be a feature, it would be a different product.</p>
+      </div>
+
+      <!-- Marigold cap viz -->
+      <div class="brand-card half reveal">
+        <div class="cap">The marigold rule</div>
+        <h3>Reward only. Capped at five percent.</h3>
+
+        <div class="cap-headline">
+          <span class="num">5<sup>%</sup></span>
+          <span class="tag">Hard cap,<br>every screen</span>
+        </div>
+
+        <div class="cap-bar"><div class="filled"></div></div>
+        <div class="cap-legend"><span>0%</span><span>100%</span></div>
+
+        <p class="note">Marigold <code>#F5C94C</code> appears only when something is earned. The rest of the screen is cream, ivory, and pastels. That's the only reason the marigold ever feels meaningful.</p>
+
+        <div class="cap-where" aria-label="where marigold appears">
+          <span class="chip">active nav dot</span>
+          <span class="chip">chat FAB</span>
+          <span class="chip">hero stars</span>
+          <span class="chip">match reveal</span>
+          <span class="chip">confetti</span>
+        </div>
+      </div>
+
+      <!-- Pastel system -->
+      <div class="brand-card two-thirds reveal">
+        <div class="cap">Stitch pastels, five accents</div>
+        <h3>Each pastel has a chip (richer) and a wash (diluted) for category accents and card backgrounds.</h3>
+        <div class="pastels">
+          <div class="pastel">
+            <div class="top" style="background:#F7D4C3"></div>
+            <div class="bottom" style="background:#FDEEE8"></div>
+            <div class="name">peach</div>
+          </div>
+          <div class="pastel">
+            <div class="top" style="background:#D6E4C8"></div>
+            <div class="bottom" style="background:#EEF5E6"></div>
+            <div class="name">mint</div>
+          </div>
+          <div class="pastel">
+            <div class="top" style="background:#D0DAE8"></div>
+            <div class="bottom" style="background:#E8EDF5"></div>
+            <div class="name">sky</div>
+          </div>
+          <div class="pastel">
+            <div class="top" style="background:#F5E4B8"></div>
+            <div class="bottom" style="background:#FBF4DC"></div>
+            <div class="name">butter</div>
+          </div>
+          <div class="pastel">
+            <div class="top" style="background:#DDD1E6"></div>
+            <div class="bottom" style="background:#F0EBF5"></div>
+            <div class="name">lilac</div>
+          </div>
+        </div>
+        <p class="note">Categories map to colour without becoming brand colour: creative and food on peach, fitness on mint, social on sky, workshops on butter, networking on lilac.</p>
+      </div>
+
+      <!-- Radius spec -->
+      <div class="brand-card third reveal">
+        <div class="cap">Shape spec</div>
+        <h3>Soft, hand-cut. Sharp corners belong to spreadsheets.</h3>
+        <div class="radii">
+          <div class="radius-cell btn">28<br><small>btn</small></div>
+          <div class="radius-cell card">20<br><small>card</small></div>
+          <div class="radius-cell modal">24<br><small>modal</small></div>
+          <div class="radius-cell pill">999<br><small>pill</small></div>
+        </div>
+      </div>
+
+      <!-- Type ladder -->
+      <div class="brand-card half reveal">
+        <div class="cap">One font, weight does the work</div>
+        <h3>Sora, four weights, italic on the last.</h3>
+        <div class="type-ladder">
+          <div class="type-row">
+            <div class="key">400</div>
+            <div class="sample t-400">She might be your people.</div>
+          </div>
+          <div class="type-row">
+            <div class="key">500</div>
+            <div class="sample t-500">She might be your people.</div>
+          </div>
+          <div class="type-row">
+            <div class="key">600</div>
+            <div class="sample t-600">She might be your people.</div>
+          </div>
+          <div class="type-row">
+            <div class="key">700i</div>
+            <div class="sample t-700i">She might be your people.</div>
+          </div>
+        </div>
+        <p class="note">No second typeface for elegance. No third for variety. The italic 700 carries the wordmark, the headlines, and the warmth on its own.</p>
+      </div>
+
+      <!-- Texture inventory -->
+      <div class="brand-card half reveal">
+        <div class="cap">Texture inventory</div>
+        <h3>Six textures earn their place on every screen.</h3>
+        <div class="tex-grid">
+          <div class="tex tex-grain"><span class="tag">paper grain</span></div>
+          <div class="tex tex-washi"><span class="tag">washi tape</span></div>
+          <div class="tex tex-edge"><span class="tag">torn edge</span></div>
+          <div class="tex tex-highlight"><span>ink</span><span class="tag">ink highlight</span></div>
+          <div class="tex tex-paper"><span class="tag">polaroid</span></div>
+          <div class="tex tex-stitch"><span class="tag">stitch wash</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRINCIPLES (visual spreads) ===================== -->
+<section class="principles-section">
+  <div class="wrap reading">
+    <div class="section-eyebrow reveal"><span class="eyebrow">Eight things I believed about building</span></div>
+    <h2 class="reveal">And the moment in galpal where each one was tested.</h2>
+    <p class="body reveal" style="max-width:60ch">
+      Any single one of these is just a rule. Together they're a way of working. Every receipt under each one is real, taken from the git history and the release notes you can read at <a href="https://galpal.in/branding">/branding</a>.
+    </p>
+  </div>
+
+  <div class="wrap" style="max-width:1100px; margin-top:32px">
+
+    <!-- 01 -->
+    <div class="principle-row reveal">
+      <div class="text">
+        <div class="p-num">01</div>
+        <h3 class="p-title">Find the right problem. Then refuse to flinch.</h3>
+        <p class="body">Most products fail at the brief, not the build. The answer to <em>why is this so hard to build</em> is usually <em>because the problem isn't sharp enough to build against.</em></p>
+        <p class="body">Before any code, get the problem to a place where every line of it is something you'd defend at a whiteboard against a hostile stranger. Once you're there, stop revisiting. Confidence is the asset. The doc is just the receipt.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          The problem is not <em>women in Bangalore are lonely.</em> The problem is the <strong>acquaintance ceiling</strong>: every existing app gives a first interaction, none produce the second, third, and fourth. That distinction is what made the build tractable.
+        </div>
+      </div>
+      <div class="visual">
+        <div class="evidence">
+          <h4>The PRD, by the numbers</h4>
+          <dl>
+            <div class="row"><dt>Secondary sources</dt><dd>80<small>+</small></dd></div>
+            <div class="row"><dt>Community posts analysed</dt><dd>50<small>+</small></dd></div>
+            <div class="row"><dt>Competitors audited</dt><dd>10</dd></div>
+            <div class="row"><dt>Rounds of product critique</dt><dd>13</dd></div>
+            <div class="row"><dt>Lines in v1.0</dt><dd>1,109</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="principle-row reveal">
+      <div class="visual">
+        <div class="veto-list">
+          <span class="head">Best friend's scrapbook, not an app</span>
+
+          <div class="veto-group">
+            <span class="group-label">Never</span>
+            <div class="chips">
+              <span class="chip no">SaaS dashboards</span>
+              <span class="chip no">hard borders</span>
+              <span class="chip no">grey skeletons</span>
+              <span class="chip no">blue links</span>
+              <span class="chip no">Helvetica</span>
+              <span class="chip no">swipe vocab</span>
+            </div>
+          </div>
+
+          <div class="veto-group">
+            <span class="group-label">Keeps</span>
+            <div class="chips">
+              <span class="chip yes">polaroids</span>
+              <span class="chip yes">washi tape</span>
+              <span class="chip yes">pen-pal inboxes</span>
+              <span class="chip yes">hand-drawn states</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text">
+        <div class="p-num">02</div>
+        <h3 class="p-title">Pick a metaphor that vetoes things.</h3>
+        <p class="body">A metaphor that says <em>anything goes</em> is not a metaphor. The useful ones throw out half your ideas the day you adopt them. They're the rule before the rules.</p>
+        <p class="body"><em>Best friend's scrapbook, not an app</em> ruled out cards-with-borders-on-white. It ruled out neutral skeletons. It ruled out the Helvetica-blue-link-SaaS-dashboard look everything drifts toward by default. Once the metaphor was in place, ninety percent of design decisions were already half-made.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          The brand guide spells the rule out: <em>if it looks like it could be on a SaaS dashboard, it doesn't belong here.</em> Polaroid frames hold the photos. Washi tape sits on cards. Torn-paper edges divide sections. Loading skeletons are tilted paper, drifting. Inboxes look like pen-pal letters.
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="principle-row reveal">
+      <div class="text">
+        <div class="p-num">03</div>
+        <h3 class="p-title">One of everything. Let weight do the work.</h3>
+        <p class="body">One font family. One charcoal. One reward colour. One wordmark style. Variety hides behind weight, italic, size. It does not come from switching the underlying material.</p>
+        <p class="body">This is harder than it sounds. It means saying no to a second typeface for <em>elegance</em>, no to a soft-grey for <em>secondary text</em>, no to a third button style for <em>tertiary</em>. Every small addition is a tax someone else pays the day they have to re-implement it.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          <strong>Sora is the only typeface.</strong> The utility class <code>font-mono</code> exists, but it resolves to Sora. A sweeping brand pass in April normalized this across the codebase and deleted an unused 500KB to 3MB Material Symbols stylesheet from the root layout.
+        </div>
+      </div>
+      <div class="visual">
+        <div class="ladder">
+          <div class="row"><div class="sample" style="font-family:var(--font); font-weight:400; font-size:30px">Sora</div><div class="info">400 · regular</div></div>
+          <div class="row"><div class="sample" style="font-family:var(--font); font-weight:500; font-size:34px">Sora</div><div class="info">500 · medium</div></div>
+          <div class="row"><div class="sample" style="font-family:var(--font); font-weight:600; font-size:38px">Sora</div><div class="info">600 · semibold</div></div>
+          <div class="row"><div class="sample" style="font-family:var(--font); font-weight:700; font-style:italic; font-size:44px; letter-spacing:-0.025em">Sora</div><div class="info">700i · display</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="principle-row reveal">
+      <div class="visual">
+        <div class="marigold-map">
+          <h4>Where marigold lives</h4>
+          <div class="cap-headline">
+            <span class="num">5<sup>%</sup></span>
+            <span class="tag">Hard cap,<br>every screen</span>
+          </div>
+          <div class="cap-bar"><div class="filled"></div></div>
+          <div class="cap-legend"><span>0%</span><span>100%</span></div>
+          <div class="cap-where" style="margin-top:18px">
+            <span class="chip">active nav dot</span>
+            <span class="chip">chat FAB</span>
+            <span class="chip">hero stars</span>
+            <span class="chip">match reveal</span>
+            <span class="chip">confetti</span>
+          </div>
+        </div>
+      </div>
+      <div class="text">
+        <div class="p-num">04</div>
+        <h3 class="p-title">Make the rare colour rare.</h3>
+        <p class="body">The colour that signals <em>earned</em> only works if nothing else uses it. Cap it. Write the cap down. Enforce the cap in code review. A reward colour used decoratively is a reward colour that has stopped being a reward.</p>
+        <p class="body">Anyone can pick a palette. <em>Holding</em> a palette is the actual skill.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          When a match reveals, the ring pulses in marigold and your eye knows the moment matters, because no other surface is borrowing the colour. The hard cap is in the brand book and enforced repo-wide.
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="principle-row reveal">
+      <div class="text">
+        <div class="p-num">05</div>
+        <h3 class="p-title">Voice is a contract, not a vibe.</h3>
+        <p class="body">A tone of voice that lives in a slide deck is decoration. A tone that lives in a fixed list of rules, in the same file your AI agent reads, is a contract. It survives turnover. It survives AI. It survives sleep deprivation.</p>
+        <p class="body">Write the small rules down. All in-app copy lowercase. No em dashes anywhere. No dating vocabulary. No <em>unlock</em>, no <em>safe space</em>, no <em>authentic connections</em>. Write <em>she might be your people</em>, not <em>you may have found a match.</em></p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          The CTA on the nav reads <em>open galpal</em>, not <em>log in</em>, because logging in is a SaaS verb and opening is what you do to a letter. The rule <em>no em dashes</em> is enforced anywhere in the codebase, including in test data.
+        </div>
+      </div>
+      <div class="visual">
+        <div class="voice-diff">
+          <div class="pair">
+            <div class="them">You may have found a match!</div>
+            <div class="us">she might be your people</div>
+          </div>
+          <div class="pair">
+            <div class="them">Unlock your free trial</div>
+            <div class="us">try it free for a month</div>
+          </div>
+          <div class="pair">
+            <div class="them">Authentic connections await</div>
+            <div class="us">find your people</div>
+          </div>
+          <div class="pair">
+            <div class="them">Log in</div>
+            <div class="us">open galpal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="principle-row reveal">
+      <div class="visual">
+        <div class="same-file">
+          <div class="file">
+            <span class="name">brand-guide.md</span>
+            <span style="font-size:11px; color:var(--ink-secondary)">surfaces, type, voice, motion</span>
+          </div>
+          <div class="glyph">≡</div>
+          <div class="file">
+            <span class="name">CLAUDE.md</span>
+            <span style="font-size:11px; color:var(--ink-secondary)">agent instructions</span>
+          </div>
+          <div class="merged">one source of truth</div>
+        </div>
+      </div>
+      <div class="text">
+        <div class="p-num">06</div>
+        <h3 class="p-title">Make the brand book and the agent file the same file.</h3>
+        <p class="body">Two sources of truth are zero sources of truth. If the brand has its own document and the engineering AI has its own context file, they will drift inside a week and never come back.</p>
+        <p class="body">So make them one. Let the agent file cite the brand book. Let the brand book be served from the same repo and the same domain as the product. Then the rules about the rare colour and the lowercase letters and the no em dashes are the same rules the AI is reading when it writes the next component.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          The April 25 release notes have one line that says it cleanly: <em>future-us won't drift: the brand guide and our agent instructions are the same document now.</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="principle-row reveal">
+      <div class="text">
+        <div class="p-num">07</div>
+        <h3 class="p-title">Performance is a feeling, not a number.</h3>
+        <p class="body">Performance is not measured in milliseconds. It's measured in whether the person opening the app at 9pm on a Friday after a long day feels like the app is present, or feels like it is arriving. Those are different products.</p>
+        <p class="body">The engineering work is real. Fewer roundtrips, smaller bundles, lighter analytics, idle-deferred scripts. But the test of success is not the Lighthouse score. The test is: does the app feel like it was already here, waiting for her.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          Home, friends, and chats each collapsed from <strong>fifteen roundtrips on cold open to two</strong>. Profile photos now develop like polaroids. Loading skeletons became tilted paper with washi tape. The release note that shipped it opens with <em>if you notice nothing, that's the point.</em>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="rtt">
+          <h4>Home, friends, chats: cold-open roundtrips</h4>
+          <div class="compare">
+            <div class="col from">
+              <div class="num">15</div>
+              <div class="lab">Before</div>
+              <div class="dotrow">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="col to">
+              <div class="num">2</div>
+              <div class="lab">After</div>
+              <div class="dotrow"><span class="dot"></span><span class="dot"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="principle-row reveal">
+      <div class="visual">
+        <div class="bug-card">
+          <div class="stamp">P0 · field report</div>
+          <div class="id">Issue #34 · 16 Apr 2026</div>
+          <h4>OTP eats the 91 prefix.</h4>
+          <p>Typing an Indian mobile starting with country-code prefix wipes the leading <code>91</code> on every keystroke, leaving 8 digits and silently failing validation. The user thinks her number is wrong. The number is fine.</p>
+          <div class="phone"><span class="strike">+91</span><span>98 765 43210</span></div>
+          <p class="commit">Fixed in commit <code>7618160</code> · <em>"stop eating first 2 digits of 91-prefixed phones"</em></p>
+        </div>
+      </div>
+      <div class="text">
+        <div class="p-num">08</div>
+        <h3 class="p-title">Fix the embarrassing thing first.</h3>
+        <p class="body">New features are easy to choose. The bugs that prevent real people from using the thing you already built are harder to choose, because they don't feel like progress on your roadmap. <em>They are.</em></p>
+        <p class="body">The embarrassing thing is the thing a user told you about and you didn't fix yet. The bug that makes her feel like the app doesn't know her phone number is real, doesn't know her city is real, doesn't know she's the user it was built for. Those bugs are the whole conversation.</p>
+        <div class="receipt">
+          <span class="rh">Where galpal tested this</span>
+          One commit landed <strong>34 P0+P1 bugs</strong> from real user feedback before any new feature shipped that week. Accessibility, focus traps, and 44px touch targets came before the paper-map. <em>The order was deliberate.</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== AHA MOMENTS ===================== -->
+<section class="aha-section">
+  <div class="wrap">
+    <div class="section-eyebrow reveal"><span class="eyebrow">Aha moments, in motion</span></div>
+    <h2 class="reveal">Nine small things the app does that other apps don't.</h2>
+    <p class="lead reveal" style="max-width:60ch">
+      Hover, scroll, look. The components below are the same code that ships in production, lifted out so you can see the craft up close. Reduce-motion turns them all off, automatically.
+    </p>
+
+    <div class="aha-grid">
+
+      <!-- Polaroid develop -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-polaroid-frame">
+            <div class="demo-polaroid"></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="key">photo loading</span>
+          <span class="name">Polaroid develop</span>
+          <span class="desc">Profile photos don't pop in. They develop, from cream paper to warmth to full colour, in about half a second.</span>
+        </div>
+      </article>
+
+      <!-- Letter drop -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-mailbox">
+            <div class="demo-letter">✉</div>
+            <div class="demo-bubble"></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="key">new message</span>
+          <span class="name">Letter drop</span>
+          <span class="desc">A new message falls into the inbox bubble like an envelope into a mailbox. The bubble catches the landing beat.</span>
+        </div>
+      </article>
+
+      <!-- Streak ribbon -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-ribbon">
+            <span class="flame">🔥</span>
+            <span class="ember"></span>
+            <span class="ember e2"></span>
+            <span class="ember e3"></span>
+            <div class="label">streak</div>
+            <div class="count">12<small>days</small></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="key">chat streak</span>
+          <span class="name">Ribbon shimmer + flame flicker + ember drift</span>
+          <span class="desc">Three animations on one component. Asymmetric flicker so the flame never feels like a metronome. Tiny sparks drift up.</span>
+        </div>
+      </article>
+
+      <!-- Envelope flutter -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-flutter"><span class="dot">3</span></div>
+        </div>
+        <div class="meta">
+          <span class="key">unread</span>
+          <span class="name">Envelope flutter + breathe</span>
+          <span class="desc">Unread mail tilts for 0.35s every 4.5 seconds, so it feels like a letter shifting in a mailbox, not a twitchy badge.</span>
+        </div>
+      </article>
+
+      <!-- Washi hover -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-washi-card">
+            <span class="strip"></span>
+            <div class="photo"></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="key">hover</span>
+          <span class="name">Washi tape rotates</span>
+          <span class="desc">Hover any pal card and the washi tape on top swings to a new angle. Tilt resets. The card straightens like a picked-up photo.</span>
+        </div>
+      </article>
+
+      <!-- Wax seal -->
+      <article class="aha reveal">
+        <div class="stage">
+          <button class="demo-wax" aria-label="send feedback">send</button>
+        </div>
+        <div class="meta">
+          <span class="key">feedback send</span>
+          <span class="name">Terracotta wax seal</span>
+          <span class="desc">The send button on the postcard feedback widget isn't a button. It's a wax seal. Radial gradient, soft inner shadow, light from the upper left.</span>
+        </div>
+      </article>
+
+      <!-- Pen draw save -->
+      <article class="aha reveal">
+        <div class="stage" style="display:grid; gap:6px">
+          <div class="demo-pen">
+            <svg viewBox="0 0 200 40">
+              <path d="M 10,20 C 30,8 50,32 70,20 S 110,8 130,20 S 170,32 190,20" />
+            </svg>
+          </div>
+          <div class="ink">saving</div>
+        </div>
+        <div class="meta">
+          <span class="key">inline saves</span>
+          <span class="name">Pen draws, pauses, erases</span>
+          <span class="desc">No spinners anywhere. Inline saving shows a pen stroke drawing across the field, pausing, then erasing. Spinners feel mechanical. This feels considered.</span>
+        </div>
+      </article>
+
+      <!-- Online pulse -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-online-wrap"><span class="demo-online"></span><span>aanya is online</span></div>
+        </div>
+        <div class="meta">
+          <span class="key">presence</span>
+          <span class="name">Online pulse</span>
+          <span class="desc">Online status pulses with a soft sage ring, not a hard green dot. Presence reads as breathing, not status.</span>
+        </div>
+      </article>
+
+      <!-- Pinboard arrangement -->
+      <article class="aha reveal">
+        <div class="stage">
+          <div class="demo-pinboard">
+            <div class="pic p1"><i></i></div>
+            <div class="pic p2"><i></i></div>
+            <div class="pic p3"><i></i></div>
+            <div class="pic p4"><i></i></div>
+            <div class="pic p5"><i></i></div>
+            <div class="pic p6"><i></i></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="key">friends grid</span>
+          <span class="name">Pinboard, not table</span>
+          <span class="desc">The friends grid isn't a grid. Every photo sits at its own angle. Some carry washi tape. No two rhythms alike.</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURE HIGHLIGHTS ===================== -->
+<section class="features-section paper-grain">
+  <div class="wrap">
+    <div class="section-eyebrow reveal"><span class="eyebrow">Feature highlights</span></div>
+    <h2 class="reveal">The big surfaces the brand earned the right to ship.</h2>
+    <p class="lead reveal" style="max-width:60ch">
+      Once the brand book existed and the codebase had been normalized to it, every new feature had a clear voice to be built in. These are the surfaces the system carried.
+    </p>
+
+    <div class="feat-grid">
+
+      <!-- Paper map -->
+      <article class="feat half reveal">
+        <div class="head">
+          <span class="pill">Discovery</span>
+        </div>
+        <h3>The paper map.</h3>
+        <p>Snapchat's map idea, in galpal's voice. Events as pins. Pals as soft-pastel avatars, gated on mutual matches. A heatmap layer for where the community is alive. Sharing is opt-in, never default.</p>
+        <div class="stage">
+          <div class="demo-map">
+            <div class="pin pin-1"><span class="lab">cubbon park</span></div>
+            <div class="pin pin-2"><span class="lab">indiranagar</span></div>
+            <div class="pin pin-3"><span class="lab">koramangala</span></div>
+            <div class="pal pal-1"></div>
+            <div class="pal pal-2"></div>
+            <div class="pal pal-3"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Streaks -->
+      <article class="feat half reveal">
+        <div class="head">
+          <span class="pill">Retention</span>
+        </div>
+        <h3>Streaks that look like ribbons.</h3>
+        <p>Tiered streak system: first flame, weekly, fortnightly, monthly. Diagonal shimmer across the ribbon. Asymmetric flame-flicker. Ember drift from the base. Toasts at 7, 14, 30 days, fired idle after first paint.</p>
+        <div class="stage" style="background:var(--surface-mid)">
+          <div class="demo-ribbon">
+            <span class="flame">🔥</span>
+            <span class="ember"></span>
+            <span class="ember e2"></span>
+            <span class="ember e3"></span>
+            <div class="label">streak with aanya</div>
+            <div class="count">12<small>days</small></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Postcard feedback -->
+      <article class="feat half reveal">
+        <div class="head">
+          <span class="pill">Feedback</span>
+        </div>
+        <h3>Postcards, not forms.</h3>
+        <p>Feedback isn't a Typeform. It's a postcard. Lined paper background made from a repeating gradient. Italic display type for the writing. A terracotta wax-seal send button that animates on press.</p>
+        <div class="stage">
+          <div class="demo-postcard">
+            <div class="text-area">tucked on the<br>team's corkboard,<br>thank you for...</div>
+            <div class="row">
+              <span class="meta">to: the galpal team</span>
+              <button class="demo-wax" aria-label="send" style="width:48px; height:48px; font-size:16px">send</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unified inbox -->
+      <article class="feat half reveal">
+        <div class="head">
+          <span class="pill">Chat</span>
+        </div>
+        <h3>Inbox as pen-pal letters.</h3>
+        <p>One unified inbox: pals and groups together. Streak context in line. Envelope flutter on unread. Letter-drop arrival when a new message lands. Terracotta tint sweeps the row's full width to confirm the catch.</p>
+        <div class="stage" style="background:var(--surface-mid)">
+          <div class="demo-inbox">
+            <div class="row">
+              <div class="ava a"></div>
+              <div>
+                <div class="name">aanya</div>
+                <div class="snippet">"saturday at lalbagh?"</div>
+              </div>
+              <div class="badge">2</div>
+            </div>
+            <div class="row">
+              <div class="ava b"></div>
+              <div>
+                <div class="name">priya, neha, deva</div>
+                <div class="snippet">"who's bringing the snacks?"</div>
+              </div>
+              <div class="badge">1</div>
+            </div>
+            <div class="row">
+              <div class="ava c"></div>
+              <div>
+                <div class="name">tara</div>
+                <div class="snippet">"we should meet in person..."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Voice and copy -->
+      <article class="feat two-thirds reveal">
+        <div class="head">
+          <span class="pill">Voice</span>
+        </div>
+        <h3>The phrases that carry the product.</h3>
+        <p>Every microcopy decision goes through the voice contract. The phrases below have replaced what every other friendship app says by default. Notice what is missing: no <em>match</em>, no <em>like</em>, no <em>swipe</em>, no <em>connection</em>, no <em>discover</em>.</p>
+        <div class="stage">
+          <div class="voice-phrases">
+            <div class="phrase"><small>match reveal</small>she might be your people</div>
+            <div class="phrase"><small>nav cta</small>open galpal</div>
+            <div class="phrase"><small>feedback widget</small>tucked on the team's corkboard</div>
+            <div class="phrase"><small>error state</small>something jammed, try again?</div>
+            <div class="phrase"><small>safety badge</small>women only, no swipes, no dating</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Polaroid avatar -->
+      <article class="feat third reveal">
+        <div class="head">
+          <span class="pill">Photo</span>
+        </div>
+        <h3>Polaroid avatars.</h3>
+        <p>Profile photos sit in white paper frames. Develop on load. Hover lifts. Some carry washi tape across the top.</p>
+        <div class="stage">
+          <div class="demo-polaroid-frame" style="transform:rotate(-4deg)">
+            <div class="demo-polaroid"></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE WORK, AS RECEIPTS ===================== -->
+<section class="commits-section">
+  <div class="wrap reading">
+    <div class="section-eyebrow reveal"><span class="eyebrow">The work, as receipts</span></div>
+    <h2 class="reveal">Twelve commits, in order.</h2>
+    <p class="lead reveal">Real commit messages from the repo. Not curated for impact. Curated for honesty. Each is one line of work that happened on a real day, in a real codebase.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="receipt-roll reveal">
+      <div class="receipt-head">
+        <span class="branch">main</span>
+        <span>thirty days, twelve receipts</span>
+        <span>$ git log --oneline</span>
+      </div>
+
+      <div class="receipt-row">
+        <code class="hash">c3d6b58</code>
+        <span class="scope sc-fix">fix</span>
+        <span class="msg">P0+P1 bug fixes from user feedback <em>(34 issues)</em></span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">7618160</code>
+        <span class="scope sc-fix">fix</span>
+        <span class="msg">onboarding: stop eating first 2 digits of <em>91-prefixed</em> phones</span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">3a1707f</code>
+        <span class="scope sc-docs">docs</span>
+        <span class="msg">brand: add brand guide and template <em>from codebase audit</em></span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">0f961ea</code>
+        <span class="scope sc-docs">docs</span>
+        <span class="msg">brand: add <em>interactive brand visualizer</em> HTML artifact</span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">a2032e2</code>
+        <span class="scope sc-fix">fix</span>
+        <span class="msg">typography: enforce <em>Sora-only</em> font system, fix invalid weight 800</span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">8a5b797</code>
+        <span class="scope sc-fix">fix</span>
+        <span class="msg">design: enforce brand color tokens <em>across codebase</em></span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">02f0e9d</code>
+        <span class="scope sc-fix">fix</span>
+        <span class="msg">design: normalize spacing to <em>8px grid</em> across 15 components</span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">f67ac00</code>
+        <span class="scope sc-feat">feat</span>
+        <span class="msg">landing: add <em>Product Hunt</em> badge to hero</span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">c0bb057</code>
+        <span class="scope sc-perf">perf</span>
+        <span class="msg">BFF routes for home / friends / chats <em>(15 → 2 roundtrips)</em></span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">137dc1d</code>
+        <span class="scope sc-perf">perf</span>
+        <span class="msg">profile photos via next/image, AVIF + WebP <em>(-200 to 400ms LCP)</em></span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">b4d2c0e</code>
+        <span class="scope sc-ui">ui</span>
+        <span class="msg">scrapbook skeletons, <em>polaroid-develop</em> images, pen loader</span>
+      </div>
+      <div class="receipt-row">
+        <code class="hash">ff61386</code>
+        <span class="scope sc-docs">docs</span>
+        <span class="msg">claude: sync design tokens and voice to <em>/branding</em> as single source of truth</span>
+      </div>
+
+      <div class="receipt-footnote">144 more, omitted for the reader's sanity.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE PINBOARD ===================== -->
+<section class="pinboard-section">
+  <div class="wrap">
+    <div class="section-eyebrow reveal"><span class="eyebrow">Thirty days, on a pinboard</span></div>
+    <h2 class="reveal" style="max-width:22ch">The timeline, the way I actually remember it.</h2>
+
+    <div class="pinboard">
+      <article class="pin reveal">
+        <div class="day">First</div>
+        <h4>The PRD lands.</h4>
+        <p>1,109 lines. 13 rounds of critique. Confidence is the asset. The doc is the receipt.</p>
+      </article>
+      <article class="pin reveal">
+        <div class="day">Then</div>
+        <h4>create-next-app to MVP.</h4>
+        <p>One working commit. Auth, onboarding, events, circles, games, chat, profile. End-to-end loop alive.</p>
+      </article>
+      <article class="pin reveal">
+        <div class="day">Then</div>
+        <h4>Stitch over MCP, many rounds.</h4>
+        <p>We branded through Stitch and the Model Context Protocol. Multiple iterations, both directions. One round came back and we both said it: <em>this is it.</em></p>
+      </article>
+      <article class="pin reveal">
+        <div class="day">Then</div>
+        <h4>The brand book gets written.</h4>
+        <p>From what had converged, not before. Sora only. Cream floor. Marigold capped at five percent. Polaroids, washi, torn edges. A brand visualizer ships beside it.</p>
+      </article>
+      <article class="pin reveal">
+        <div class="day">Then</div>
+        <h4>The 34 embarrassing things.</h4>
+        <p>Real women in Bangalore opened the build. 34 P0+P1 bugs came back. We landed all of them in one commit before adding a single new feature, in the voice the book had just locked in.</p>
+      </article>
+      <article class="pin reveal">
+        <div class="day">Then</div>
+        <h4>Normalize, then landing, then presence.</h4>
+        <p>Sora-only repo-wide. 8px grid. Landing in voice. 15 roundtrips become 2. Photos develop like polaroids. Skeletons get washi tape.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIET RULES ===================== -->
+<section class="rules-section">
+  <div class="wrap reading">
+    <div class="section-eyebrow reveal"><span class="eyebrow">The quiet rules under all of it</span></div>
+    <h2 class="reveal">Things I didn't write a principle for, but never broke.</h2>
+
+    <div class="rules reveal">
+      <div class="rule"><span class="bullet"></span><div><em>Build the complete thing.</em> No scaffolds. No TODOs in committed code. No <em>here's a starting point.</em> If it ships, it works.</div></div>
+      <div class="rule"><span class="bullet"></span><div><em>Empty states get the same care as full states.</em> A hammock on the going tab. A hand-drawn sunflower on discover. An inbox with no letters still looks like an inbox.</div></div>
+      <div class="rule"><span class="bullet"></span><div><em>Optimistic UI everywhere.</em> Show success first, revert on error. People deserve to feel like their tap mattered before the network agrees.</div></div>
+      <div class="rule"><span class="bullet"></span><div><em>RLS on every table.</em> Security is the default surface, not the audit one. <code>auth.uid()</code> is enforced at the database, not the API.</div></div>
+      <div class="rule"><span class="bullet"></span><div><em>Respect reduced motion, always.</em> 0.01ms duration, one iteration, no exceptions. The same paper that sways for one person sits still for another.</div></div>
+      <div class="rule"><span class="bullet"></span><div><em>No dark mode.</em> Ever. The warm light palette is the identity. Dark mode would not be a feature, it would be a different product.</div></div>
+      <div class="rule"><span class="bullet"></span><div><em>One city, named.</em> Bangalore. Cubbon Park. Commercial Street. The specificity is the trust. Global ambiguity is the opposite of warmth.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CUTTING ROOM FLOOR ===================== -->
+<section class="cuts-section">
+  <div class="wrap reading">
+    <div class="section-eyebrow reveal"><span class="eyebrow">From the cutting room floor</span></div>
+    <h2 class="reveal">Things we considered and didn't ship.</h2>
+    <p class="lead reveal">Restraint is what other people call taste. These are the calls we made by saying no, on day zero, on principle.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="cuts-grid">
+      <article class="cut reveal">
+        <span class="washi washi-peach"></span>
+        <span class="stamp">cut</span>
+        <span class="key">surface</span>
+        <h4>Dark mode.</h4>
+        <p>Would not be a feature, would be a <em>different product.</em> The warm light palette is the identity. Dark would mean different surfaces, different shadow rules, different paper grain. A second product, not a toggle.</p>
+      </article>
+
+      <article class="cut reveal">
+        <span class="washi washi-mint"></span>
+        <span class="stamp">cut</span>
+        <span class="key">mechanic</span>
+        <h4>Swipe and match.</h4>
+        <p>The cousin gesture of every friendship app. Inherited from dating, with dating's outcome too. <em>You wave, here.</em> The other person sees a reason, not a profile card. Different verb, different relationship.</p>
+      </article>
+
+      <article class="cut reveal">
+        <span class="washi washi-lilac"></span>
+        <span class="stamp">cut</span>
+        <span class="key">algorithm</span>
+        <h4>AI matching.</h4>
+        <p>V1 is curated, not algorithmic. The interesting work is what <em>humans</em> choose, not what a model decides about them. We left the ranking on the floor and let attention do the matching instead.</p>
+      </article>
+
+      <article class="cut reveal">
+        <span class="washi washi-sky"></span>
+        <span class="stamp">cut</span>
+        <span class="key">onboarding</span>
+        <h4>A tutorial screen.</h4>
+        <p>If you need a tutorial, the product is too complicated. We took the harder path: <em>build a product that explains itself.</em> Three-step onboarding, written in voice, no swipe-through carousel of "what this app does."</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CLOSING LETTER ===================== -->
+<section class="closing-section">
+  <div class="wrap">
+    <div class="letter reveal">
+      <span class="eyebrow">What this adds up to</span>
+
+      <p>
+        Any one of these is just a rule. Together they're a way of working. galpal is not great because of the polaroid frames, or the cap on marigold, or the day the home page stopped making fifteen network calls. galpal is okay because the same person held the line on the small things and the big things, in the same week, for thirty days. Nothing else was special about the build.
+      </p>
+      <p>
+        The parts that look like craft are not craft. They are <em>refusal</em>. Refusal to add a second font for elegance. Refusal to use the reward colour decoratively. Refusal to ship a fix that doesn't honour the voice. Refusal to let the brand book and the agent file drift apart by a single line. Refusal to write the brand book before the product had earned one. Craft is what other people see after a month of refusing.
+      </p>
+      <p>
+        If you take one thing from this letter, take this: <em>sharpen the problem, ship the MVP, iterate on the brand through a design tool over MCP, write the book from what converges, listen to real users, normalize, then market.</em> In that order. The principles will hold themselves up if the order is right.
+      </p>
+      <p>
+        One more thing. <em>I didn't build galpal alone.</em> Most of the work in this letter was mine, but the product was shipped with the <a href="https://galpal.in/story"><strong>galpal team</strong></a>. The brand book, the audit, the normalization, the bug fixes from real women, the paper map, the streaks, the inbox: all of it carries their hands too. If the principles in this letter look like one builder's work, that's the writing playing a trick on you. <em>The team held the line.</em>
+      </p>
+      <p style="margin-top:24px">
+        Thank you for reading the whole way down. That, more than anything else, is the work we were hoping for.
+      </p>
+
+      <div class="sign">
+        <div class="name">Harshit</div>
+        <div class="meta">For the <a href="https://galpal.in/story">galpal team</a> · Bangalore, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="wordmark">galpal</div>
+    <p class="credit">
+      Built by <a href="https://www.linkedin.com/in/harshitbadiger3008/" target="_blank" rel="noopener"><em>Harshit</em></a> <span aria-hidden="true">💛</span> and the <a href="https://galpal.in/story"><em>galpal team</em></a>, with restraint, in Bangalore, 2026.<br>
+      Brand book at <a href="https://galpal.in/branding">/branding</a>. Live app at <a href="https://galpal.in">galpal.in</a>.
+    </p>
+    <div class="links">
+      <span>Issue 01 · How we build</span>
+      <span>·</span>
+      <a href="https://galpal.in/branding">brand</a>
+      <span>·</span>
+      <a href="https://galpal.in/landing">landing</a>
+      <span>·</span>
+      <a href="https://galpal.in/story">team</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // topbar scrolled state + reading progress
+  (function(){
+    var bar = document.getElementById('topbar');
+    var ticking = false;
+    function onScroll(){
+      if(bar){
+        if(window.scrollY > 8){ bar.classList.add('scrolled') } else { bar.classList.remove('scrolled') }
+      }
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      if(max > 0){
+        var pct = Math.max(0, Math.min(100, (h.scrollTop / max) * 100));
+        h.style.setProperty('--scroll-progress', pct + '%');
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+    }, {passive:true});
+    onScroll();
+  })();
+
+  // reveal on scroll
+  (function(){
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {rootMargin:'-8% 0px', threshold:0.05});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
